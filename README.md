@@ -10,6 +10,8 @@ Troisième plugin de la famille Saito, après
 [Saito Navi](https://wordpress.org/plugins/saito-navi/) et
 [Saito FAQ](https://wordpress.org/plugins/saito-faq/).
 
+📖 **Documentation, captures et essai en ligne : [lucas-troteseil.fr/saito/saito-calendar-event](https://lucas-troteseil.fr/saito/saito-calendar-event)**
+
 ## Fonctionnalités
 
 - **Ouverture au jour exact, vérifiée côté serveur** : le contenu et le code
