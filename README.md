@@ -54,7 +54,25 @@ npm install && npm run lint                   # ESLint + Stylelint
 ```
 
 Les visuels de la fiche WordPress.org (bannières, icônes, captures) sont dans
-`.wordpress-org/assets/`, à copier dans le dossier `assets/` du dépôt SVN.
+`.wordpress-org/assets/`.
+
+## Publier sur WordPress.org
+
+`.github/workflows/wordpress-org.yml` envoie la version dans le SVN
+(`trunk/`, `tags/<version>/` et les visuels de `.wordpress-org/assets/`) :
+
+1. Sur chaque pull request : Plugin Check et simulation, rien n'est envoyé.
+2. Une fusion ou un tag seul n'envoie rien.
+3. Release GitHub `v<version>` publiée depuis `main` : contrôle, puis attente
+   de l'accord dans l'environnement `wordpress-org`, puis envoi.
+
+Réglage à faire une fois, dans **Settings > Environments** : créer
+`wordpress-org`, cocher **Required reviewers**, y ajouter le secret
+`SVN_PASSWORD` (mot de passe SVN généré dans le profil WordPress.org). Sans
+relecteur obligatoire, l'envoi est refusé. Tant que le plugin n'a pas de dépôt
+SVN, le workflow n'envoie rien.
+
+Simulation en local, après `build-wporg-release.sh` : `./scripts/deploy-wporg.sh saito-calendar-event`.
 
 ## Licence
 
