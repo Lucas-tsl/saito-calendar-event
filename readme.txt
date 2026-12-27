@@ -4,7 +4,7 @@ Tags: advent calendar, calendar, countdown, woocommerce, coupon
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,6 +82,14 @@ Deleting the plugin from the Plugins screen removes the calendars it created and
 
 == Changelog ==
 
+= 1.1.1 =
+* New look: the Saito icon and logo are now green.
+* The shared Saito menu lists Saito AI Disclosure.
+* The Tools page of the Saito menu (additional CSS and JavaScript) is removed,
+  following the WordPress.org guidelines. Saved CSS moves to the additional CSS
+  of WordPress; saved JavaScript is no longer added to the site and is shown in
+  an admin notice so that it can be copied elsewhere.
+
 = 1.1.0 =
 * New shared "Saito" admin menu, common to all Saito plugins: "Calendriers" now
   lives under Saito, next to a dashboard of the Saito plugins, a Tools
@@ -106,6 +114,9 @@ Deleting the plugin from the Plugins screen removes the calendars it created and
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+The Tools page of the Saito menu is removed: saved CSS moves to the additional CSS of WordPress, saved JavaScript is no longer added to the site.
 
 = 1.1.0 =
 The "Calendriers" menu moves under the new shared "Saito" menu (Saito > Calendriers). Calendars are unchanged.
