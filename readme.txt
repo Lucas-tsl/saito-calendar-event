@@ -4,7 +4,7 @@ Tags: advent calendar, calendar, countdown, woocommerce, coupon
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,9 @@ Deleting the plugin from the Plugins screen removes the calendars it created and
 3. The Floral white and gold design on a phone.
 
 == Changelog ==
+
+= 1.1.2 =
+* Fix: on a page served by a page cache, doors could no longer be opened after 12 to 24 hours, and the door of the day could be the wrong one. The page now asks the server for the current date and a fresh security token.
 
 = 1.1.1 =
 * New look: the Saito icon and logo are now green.
