@@ -63,7 +63,31 @@
 		}
 	}
 
-	function postAjax( action, payload ) {
+	/**
+	 * Redemande au serveur le jeton et la date du jour : ceux écrits dans la
+	 * page sont périmés quand elle vient d'un cache (ou d'un onglet resté
+	 * ouvert).
+	 */
+	function refreshState() {
+		var body = new window.FormData();
+		body.append( 'action', 'saito_ce_state' );
+		return window.fetch( saitoCeFrontend.ajaxUrl, {
+			method: 'POST',
+			credentials: 'same-origin',
+			body: body,
+		} ).then( function ( response ) {
+			return response.json();
+		} ).then( function ( response ) {
+			if ( ! response || ! response.success ) {
+				throw new Error( 'saito_ce_state' );
+			}
+			saitoCeFrontend.nonce = response.data.nonce;
+			saitoCeFrontend.today = response.data.today;
+			saitoCeFrontend.midnight = response.data.midnight;
+		} );
+	}
+
+	function postAjax( action, payload, isRetry ) {
 		var body = new window.FormData();
 		body.append( 'action', action );
 		body.append( 'nonce', saitoCeFrontend.nonce );
@@ -77,6 +101,15 @@
 			body: body,
 		} ).then( function ( response ) {
 			return response.json();
+		} ).then( function ( response ) {
+			// WordPress répond "-1" quand le jeton est refusé : on en demande un
+			// nouveau et on rejoue la requête, une seule fois.
+			if ( -1 === response && ! isRetry ) {
+				return refreshState().then( function () {
+					return postAjax( action, payload, true );
+				} );
+			}
+			return response;
 		} );
 	}
 
@@ -641,6 +674,23 @@
 	}
 
 	document.addEventListener( 'DOMContentLoaded', function () {
-		document.querySelectorAll( '.saito-ce-calendar' ).forEach( initCalendar );
+		var calendars = document.querySelectorAll( '.saito-ce-calendar' );
+		var started = false;
+
+		function start() {
+			if ( ! started ) {
+				started = true;
+				calendars.forEach( initCalendar );
+			}
+		}
+
+		// Page fabriquée un jour précédent (cache) : la case du jour serait
+		// fausse. On attend la bonne date, trois secondes au plus.
+		if ( calendars.length && Date.now() >= Number( saitoCeFrontend.midnight ) * 1000 ) {
+			setTimeout( start, 3000 );
+			refreshState().then( start, start );
+		} else {
+			start();
+		}
 	} );
 } )();
