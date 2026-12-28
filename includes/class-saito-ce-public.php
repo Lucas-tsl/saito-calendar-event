@@ -27,6 +27,8 @@ class Saito_CE_Public {
 
 		add_action( 'wp_ajax_saito_ce_open_case', array( __CLASS__, 'ajax_open_case' ) );
 		add_action( 'wp_ajax_nopriv_saito_ce_open_case', array( __CLASS__, 'ajax_open_case' ) );
+		add_action( 'wp_ajax_saito_ce_state', array( __CLASS__, 'ajax_state' ) );
+		add_action( 'wp_ajax_nopriv_saito_ce_state', array( __CLASS__, 'ajax_state' ) );
 		add_action( 'wp_ajax_saito_ce_apply_coupon', array( __CLASS__, 'ajax_apply_coupon' ) );
 		add_action( 'wp_ajax_nopriv_saito_ce_apply_coupon', array( __CLASS__, 'ajax_apply_coupon' ) );
 	}
@@ -647,10 +649,8 @@ class Saito_CE_Public {
 		wp_localize_script(
 			'saito-ce-frontend',
 			'saitoCeFrontend',
-			array(
+			self::get_state() + array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( self::NONCE_ACTION ),
-				'today'   => current_time( 'Y-m-d' ),
 				'i18n'    => array(
 					'error'         => __( 'Une erreur est survenue, réessaie.', 'saito-calendar-event' ),
 					'applied'       => __( 'Code ajouté à ton panier !', 'saito-calendar-event' ),
@@ -675,6 +675,32 @@ class Saito_CE_Public {
 	/* ------------------------------------------------------------------ *
 	 * AJAX
 	 * ------------------------------------------------------------------ */
+
+	/**
+	 * Données de la page qui périment : jeton de sécurité, date du jour et
+	 * heure (timestamp) à laquelle cette date change, dans le fuseau du site.
+	 *
+	 * @return array{nonce: string, today: string, midnight: int}
+	 */
+	private static function get_state() {
+		$midnight = self::today_midnight()->modify( '+1 day' );
+		return array(
+			'nonce'    => wp_create_nonce( self::NONCE_ACTION ),
+			'today'    => current_time( 'Y-m-d' ),
+			'midnight' => $midnight->getTimestamp(),
+		);
+	}
+
+	/**
+	 * Renvoie ces données à jour. Une page servie par un cache peut dater de
+	 * plusieurs jours : son jeton est alors refusé et sa date du jour fausse.
+	 * Pas de jeton exigé ici, puisque c'est lui qu'on vient chercher : rien
+	 * n'est modifié, et la réponse n'est pas lisible depuis un autre site.
+	 */
+	public static function ajax_state() {
+		nocache_headers();
+		wp_send_json_success( self::get_state() );
+	}
 
 	/**
 	 * Retrouve la case d'un calendrier pour un jour donné, en validant au
