@@ -4,7 +4,7 @@ Tags: advent calendar, calendar, countdown, woocommerce, coupon
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,7 +43,7 @@ Saito Calendar Event builds **calendars made of doors that unlock on a given dat
 
 WooCommerce is optional: without it, doors reveal their text and image; coupons and linked products need WooCommerce.
 
-The admin interface and default visitor texts are in French.
+The admin interface and default visitor texts are in French and English, following the language of the site.
 
 == Installation ==
 
@@ -81,6 +81,10 @@ Deleting the plugin from the Plugins screen removes the calendars it created and
 3. The Floral white and gold design on a phone.
 
 == Changelog ==
+
+= 1.1.4 =
+* The plugin is now available in English: settings, shared Saito menu and visitor texts follow the language of the site. Nothing changes on a French site.
+* Compatible with jQuery 4.
 
 = 1.1.3 =
 * New Saito look: new logo, new menu icon, and green accents in the Saito dashboard.
