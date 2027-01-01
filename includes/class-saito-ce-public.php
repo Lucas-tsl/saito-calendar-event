@@ -64,6 +64,7 @@ class Saito_CE_Public {
 			SAITO_CE_VERSION,
 			true
 		);
+		saito_ce_translate_script( 'saito-ce-block' );
 
 		$calendars = get_posts(
 			array(
