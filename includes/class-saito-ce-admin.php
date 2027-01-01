@@ -84,7 +84,7 @@ class Saito_CE_Admin {
 		// SortableJS (MIT, embarqué dans assets/js/vendor) : glisser-déposer des
 		// cases de la grille, souris comme tactile (cf. admin.js).
 		wp_register_script( 'saito-ce-sortablejs', SAITO_CE_URL . 'assets/js/vendor/Sortable.min.js', array(), '1.15.7', true );
-		$deps = array( 'jquery', 'wp-color-picker', 'saito-ce-sortablejs' );
+		$deps = array( 'jquery', 'wp-color-picker', 'wp-i18n', 'saito-ce-sortablejs' );
 		if ( self::use_product_search() ) {
 			// Recherche de produit par nom : selectWoo (le select2 embarqué par
 			// WooCommerce), branché sur notre propre recherche AJAX qui renvoie
@@ -93,6 +93,8 @@ class Saito_CE_Admin {
 			wp_enqueue_style( 'woocommerce_admin_styles' );
 		}
 		wp_enqueue_script( 'saito-ce-admin', SAITO_CE_URL . 'assets/js/admin.js', $deps, SAITO_CE_VERSION, true );
+		wp_set_script_translations( 'saito-ce-admin', 'saito-calendar-event' );
+		saito_ce_translate_script( 'saito-ce-admin' );
 		wp_enqueue_script( 'saito-ce-admin-pickers', SAITO_CE_URL . 'assets/js/admin-pickers.js', array( 'saito-ce-admin' ), SAITO_CE_VERSION, true );
 		wp_localize_script(
 			'saito-ce-admin',
@@ -863,7 +865,7 @@ class Saito_CE_Admin {
 					</tr>
 					<tr>
 						<th><label><?php esc_html_e( 'Accroche (révélée)', 'saito-calendar-event' ); ?></label></th>
-						<td><input type="text" class="saito-ce-field-title" name="<?php echo esc_attr( $name ); ?>[title]" value="<?php echo esc_attr( $case['title'] ); ?>" placeholder="-10% sur tout le site"></td>
+						<td><input type="text" class="saito-ce-field-title" name="<?php echo esc_attr( $name ); ?>[title]" value="<?php echo esc_attr( $case['title'] ); ?>" placeholder="<?php esc_attr_e( '-10% sur tout le site', 'saito-calendar-event' ); ?>"></td>
 					</tr>
 					<tr>
 						<th><label><?php esc_html_e( 'Description', 'saito-calendar-event' ); ?></label></th>
