@@ -99,6 +99,17 @@ function saito_ce_script_strings() {
 		'Calendrier' => '',
 		'Calendrier à afficher' => '',
 		'Choisis un calendrier dans les réglages du bloc.' => '',
+		'Date de déblocage déjà passée : code promo verrouillé.' => '',
+		'Pas de date' => '',
+		'Contenu des cases %1$s et %2$s échangé. Pensez à enregistrer.' => '',
+		'Supprimer la case %s ? Cette action est irréversible une fois le calendrier enregistré.' => '',
+		'Supprimer cette case ? Cette action est irréversible une fois le calendrier enregistré.' => '',
+		'Choisis d’abord un fichier .json.' => '',
+		'Fichier JSON invalide.' => '',
+		'Ce fichier ne contient pas de calendrier valide (champ "cases" manquant).' => '',
+		'%d case(s) importée(s). Pense à cliquer sur "Publier"/"Mettre à jour" pour enregistrer.' => '',
+		'%d cases ont un code promo renseigné mais aucune date de déblocage : elles ne seront jamais proposées aux visiteurs. Enregistrer malgré tout ?' => '',
+		'Une case a un code promo renseigné mais aucune date de déblocage : elle ne sera jamais proposée aux visiteurs. Enregistrer malgré tout ?' => '',
 	);
 }
 
@@ -263,5 +274,18 @@ function saito_ce_dictionary_en() {
 		'Affiche un calendrier de cases déblocables (calendrier de l’Avent, etc.) configuré dans Calendriers.' => 'Displays a calendar with doors to unlock (advent calendar, etc.) configured in Calendars.',
 		'Calendrier à afficher' => 'Calendar to display',
 		'Choisis un calendrier dans les réglages du bloc.' => 'Choose a calendar in the block settings.',
+		'Date de déblocage déjà passée : code promo verrouillé.' => 'Unlock date already passed: coupon code locked.',
+		'Pas de date' => 'No date',
+		'Contenu des cases %1$s et %2$s échangé. Pensez à enregistrer.' => 'Content of doors %1$s and %2$s swapped. Remember to save.',
+		'Supprimer la case %s ? Cette action est irréversible une fois le calendrier enregistré.' => 'Delete door %s? This cannot be undone once the calendar is saved.',
+		'Supprimer cette case ? Cette action est irréversible une fois le calendrier enregistré.' => 'Delete this door? This cannot be undone once the calendar is saved.',
+		'Choisis d’abord un fichier .json.' => 'Choose a .json file first.',
+		'Fichier JSON invalide.' => 'Invalid JSON file.',
+		'Ce fichier ne contient pas de calendrier valide (champ "cases" manquant).' => 'This file does not contain a valid calendar ("cases" field missing).',
+		'%d case(s) importée(s). Pense à cliquer sur "Publier"/"Mettre à jour" pour enregistrer.' => '%d door(s) imported. Remember to click "Publish"/"Update" to save.',
+		'%d cases ont un code promo renseigné mais aucune date de déblocage : elles ne seront jamais proposées aux visiteurs. Enregistrer malgré tout ?' => '%d doors have a coupon code but no unlock date: they will never be offered to visitors. Save anyway?',
+		'Une case a un code promo renseigné mais aucune date de déblocage : elle ne sera jamais proposée aux visiteurs. Enregistrer malgré tout ?' => 'One door has a coupon code but no unlock date: it will never be offered to visitors. Save anyway?',
+		'-10% sur tout le site' => '10% off the whole site',
+		'Calendriers à cases déblocables par date (calendrier de l\'Avent, compte à rebours d\'un événement…) : chaque case révèle un texte, une image, un produit et, avec WooCommerce, un code promo ajoutable au panier.' => 'Calendars with doors that unlock by date (Advent calendar, event countdown…): each door reveals a text, an image, a product and, with WooCommerce, a coupon code that can be added to the cart.',
 	);
 }

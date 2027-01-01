@@ -1,6 +1,9 @@
 ( function ( $ ) {
 	'use strict';
 
+	var __ = wp.i18n.__;
+	var sprintf = wp.i18n.sprintf;
+
 	/**
 	 * Reflète en direct, dans le bloc #saito-ce-preview, l'habillage et les
 	 * couleurs custom en cours de saisie — sans attendre l'enregistrement
@@ -267,7 +270,7 @@
 		var isPast = !! date && date < todayIso();
 		$modal.find( '.saito-ce-field-coupon' )
 			.prop( 'readonly', isPast )
-			.attr( 'title', isPast ? 'Date de déblocage déjà passée : code promo verrouillé.' : '' );
+			.attr( 'title', isPast ? __( 'Date de déblocage déjà passée : code promo verrouillé.', 'saito-calendar-event' ) : '' );
 		// La raison du verrouillage doit rester visible sans survol (admin
 		// non technique qui ne passerait pas forcément la souris dessus) :
 		// un simple attribut title serait trop peu découvrable.
@@ -360,7 +363,7 @@
 		$card.find( '.saito-ce-admin-card-day' ).text( day || '?' );
 
 		var date = $modal.find( '.saito-ce-field-date' ).val();
-		$card.find( '.saito-ce-admin-card-date' ).text( date || 'Pas de date' );
+		$card.find( '.saito-ce-admin-card-date' ).text( date || __( 'Pas de date', 'saito-calendar-event' ) );
 
 		var coupon = $modal.find( '.saito-ce-field-coupon' ).val();
 		$card.find( '.saito-ce-admin-card-coupon' ).text( coupon || '' ).prop( 'hidden', ! coupon );
@@ -522,7 +525,10 @@
 
 				var dayA = findModal( $( event.item ) ).find( '.saito-ce-field-day' ).val();
 				var dayB = findModal( $( event.swapItem ) ).find( '.saito-ce-field-day' ).val();
-				$( '.saito-ce-dnd-feedback' ).text( 'Contenu des cases ' + dayB + ' et ' + dayA + ' échangé. Pensez à enregistrer.' );
+				$( '.saito-ce-dnd-feedback' ).text(
+					/* translators: 1, 2: numéros des cases. */
+					sprintf( __( 'Contenu des cases %1$s et %2$s échangé. Pensez à enregistrer.', 'saito-calendar-event' ), dayB, dayA )
+				);
 				rebuildPreviewCases();
 			},
 		} );
@@ -631,13 +637,16 @@
 	$( document ).on( 'click', '.saito-ce-remove-case', function () {
 		var $modal = $( this ).closest( '.saito-ce-admin-modal' );
 		var day = $modal.find( '.saito-ce-field-day' ).val();
-		var label = day ? 'la case ' + day : 'cette case';
+		var question = day
+			/* translators: %s: numéro de la case. */
+			? sprintf( __( 'Supprimer la case %s ? Cette action est irréversible une fois le calendrier enregistré.', 'saito-calendar-event' ), day )
+			: __( 'Supprimer cette case ? Cette action est irréversible une fois le calendrier enregistré.', 'saito-calendar-event' );
 
 		// Suppression immédiate et sans confirmation jusqu'ici : un clic
 		// malheureux effaçait irrémédiablement toute la saisie de la case
 		// (date, code, texte, image), sans retour possible une fois le post
 		// enregistré.
-		if ( ! window.confirm( 'Supprimer ' + label + ' ? Cette action est irréversible une fois le calendrier enregistré.' ) ) {
+		if ( ! window.confirm( question ) ) {
 			return;
 		}
 
@@ -653,7 +662,7 @@
 		feedback.text( '' );
 
 		if ( ! fileInput.files || ! fileInput.files[ 0 ] ) {
-			feedback.text( 'Choisis d’abord un fichier .json.' );
+			feedback.text( __( 'Choisis d’abord un fichier .json.', 'saito-calendar-event' ) );
 			return;
 		}
 
@@ -663,12 +672,12 @@
 			try {
 				data = JSON.parse( event.target.result );
 			} catch {
-				feedback.text( 'Fichier JSON invalide.' );
+				feedback.text( __( 'Fichier JSON invalide.', 'saito-calendar-event' ) );
 				return;
 			}
 
 			if ( ! data || ! Array.isArray( data.cases ) ) {
-				feedback.text( 'Ce fichier ne contient pas de calendrier valide (champ "cases" manquant).' );
+				feedback.text( __( 'Ce fichier ne contient pas de calendrier valide (champ "cases" manquant).', 'saito-calendar-event' ) );
 				return;
 			}
 
@@ -689,7 +698,11 @@
 
 			initProductSearch();
 			rebuildPreviewCases();
-			feedback.text( data.cases.length + ' case(s) importée(s). Pense à cliquer sur "Publier"/"Mettre à jour" pour enregistrer.' );
+			feedback.text( sprintf(
+				/* translators: %d: nombre de cases. */
+				__( '%d case(s) importée(s). Pense à cliquer sur "Publier"/"Mettre à jour" pour enregistrer.', 'saito-calendar-event' ),
+				data.cases.length
+			) );
 		};
 		reader.readAsText( fileInput.files[ 0 ] );
 	} );
@@ -779,8 +792,12 @@
 		}
 
 		var message = incomplete.length > 1
-			? incomplete.length + ' cases ont un code promo renseigné mais aucune date de déblocage : elles ne seront jamais proposées aux visiteurs. Enregistrer malgré tout ?'
-			: 'Une case a un code promo renseigné mais aucune date de déblocage : elle ne sera jamais proposée aux visiteurs. Enregistrer malgré tout ?';
+			? sprintf(
+				/* translators: %d: nombre de cases. */
+				__( '%d cases ont un code promo renseigné mais aucune date de déblocage : elles ne seront jamais proposées aux visiteurs. Enregistrer malgré tout ?', 'saito-calendar-event' ),
+				incomplete.length
+			)
+			: __( 'Une case a un code promo renseigné mais aucune date de déblocage : elle ne sera jamais proposée aux visiteurs. Enregistrer malgré tout ?', 'saito-calendar-event' );
 
 		if ( window.confirm( message ) ) {
 			return;
