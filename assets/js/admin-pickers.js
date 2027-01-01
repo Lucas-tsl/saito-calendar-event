@@ -269,7 +269,7 @@
 				// sélection avec .text(), un élément HTML y deviendrait
 				// « [object Object] ».
 				templateSelection: function ( item ) {
-					return $.trim( item.text || '' );
+					return String( item.text || '' ).trim();
 				},
 				language: {
 					inputTooShort: function () {
