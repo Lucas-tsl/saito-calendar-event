@@ -1,3 +1,5 @@
+![Saito Calendar Event](.wordpress-org/assets/banner-1544x500.png)
+
 # Saito Calendar Event
 
 Plugin WordPress : calendriers à cases déblocables par date (calendrier de
