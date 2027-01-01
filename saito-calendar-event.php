@@ -104,6 +104,7 @@ function saito_ce_register_in_saito_hub( $plugins ) {
 	return $plugins;
 }
 
+require_once SAITO_CE_PATH . 'includes/i18n.php';
 require_once SAITO_CE_PATH . 'includes/class-saito-ce-admin.php';
 require_once SAITO_CE_PATH . 'includes/class-saito-ce-public.php';
 
