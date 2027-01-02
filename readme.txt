@@ -1,10 +1,10 @@
 === Saito Calendar Event ===
 Contributors: lucastsl
-Tags: advent calendar, calendar, countdown, woocommerce, coupon
+Tags: advent calendar, christmas calendar, christmas countdown, promo calendar, xmas
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,8 @@ Date-unlocked door calendars (Advent calendar, event countdown): each door revea
 == Description ==
 
 Saito Calendar Event builds **calendars made of doors that unlock on a given date** — an Advent calendar, a countdown before a launch, a "12 days of" campaign… Each door reveals its own reward on its day: a short title, a description, an image, a linked product and, with WooCommerce, a coupon code the visitor can copy or add to their cart in one click.
+
+Use it as a Christmas calendar, a Christmas countdown (one door a day until Xmas) or a promo calendar at any time of the year.
 
 **Fair by design**
 
@@ -81,6 +83,9 @@ Deleting the plugin from the Plugins screen removes the calendars it created and
 3. The Floral white and gold design on a phone.
 
 == Changelog ==
+
+= 1.1.5 =
+* Plugin page: more precise tags and description, to make the plugin easier to find. No change in how it works.
 
 = 1.1.4 =
 * The plugin is now available in English: settings, shared Saito menu and visitor texts follow the language of the site. Nothing changes on a French site.
