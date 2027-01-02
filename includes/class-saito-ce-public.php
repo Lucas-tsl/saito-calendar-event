@@ -64,6 +64,7 @@ class Saito_CE_Public {
 			SAITO_CE_VERSION,
 			true
 		);
+		wp_set_script_translations( 'saito-ce-block', 'saito-calendar-event' );
 		saito_ce_translate_script( 'saito-ce-block' );
 
 		$calendars = get_posts(
@@ -167,9 +168,9 @@ class Saito_CE_Public {
 		if ( empty( $valid_cases ) && current_user_can( 'edit_post', $id ) ) {
 			printf(
 				'<p style="border:2px dashed #b32d2e;padding:10px;color:#b32d2e;">%s <a href="%s">%s</a></p>',
-				esc_html__( 'Saito Calendar Event : ce calendrier n’a aucune case enregistrée (visible par vous uniquement, en tant qu’éditeur).', 'saito-calendar-event' ),
+				esc_html__( 'Saito Calendar Event: this calendar has no saved doors (visible only to you, as an editor).', 'saito-calendar-event' ),
 				esc_url( get_edit_post_link( $id, 'raw' ) ),
-				esc_html__( 'Modifier le calendrier', 'saito-calendar-event' )
+				esc_html__( 'Edit calendar', 'saito-calendar-event' )
 			);
 		}
 
@@ -179,16 +180,16 @@ class Saito_CE_Public {
 		if ( 'live' !== $schedule_state ) {
 			if ( 'before' === $schedule_state ) {
 				/* translators: %s: date de début d'affichage. */
-				$notice = sprintf( __( 'Ce calendrier n’est pas encore visible par les visiteurs : il s’affichera à partir du %s. Vous le voyez car vous pouvez le modifier.', 'saito-calendar-event' ), self::format_unlock_date_for_display( $schedule['start'] ) );
+				$notice = sprintf( __( 'This calendar is not visible to visitors yet: it will be displayed from %s. You can see it because you can edit it.', 'saito-calendar-event' ), self::format_unlock_date_for_display( $schedule['start'] ) );
 			} else {
 				/* translators: %s: date de fin d'affichage. */
-				$notice = sprintf( __( 'Ce calendrier n’est plus visible par les visiteurs depuis la fin de sa période d’affichage (%s). Vous le voyez car vous pouvez le modifier.', 'saito-calendar-event' ), self::format_unlock_date_for_display( $schedule['end'] ) );
+				$notice = sprintf( __( 'This calendar is no longer visible to visitors since the end of its display period (%s). You can see it because you can edit it.', 'saito-calendar-event' ), self::format_unlock_date_for_display( $schedule['end'] ) );
 			}
 			printf(
 				'<p style="border:2px dashed #996800;padding:10px;color:#6b4a00;">%s <a href="%s">%s</a></p>',
 				esc_html( $notice ),
 				esc_url( get_edit_post_link( $id, 'raw' ) ),
-				esc_html__( 'Modifier la programmation', 'saito-calendar-event' )
+				esc_html__( 'Edit schedule', 'saito-calendar-event' )
 			);
 		}
 		?>
@@ -213,7 +214,7 @@ class Saito_CE_Public {
 						data-day="<?php echo esc_attr( $day ); ?>"<?php echo '' !== $cell['shape'] ? ' data-shape="' . esc_attr( $cell['shape'] ) . '"' : ''; ?>
 						data-unlock-date="<?php echo esc_attr( $unlock_date ); ?>"
 						data-locked-message="<?php echo esc_attr( self::get_locked_message( $id, $unlock_date ) ); ?>"
-						aria-label="<?php echo esc_attr( sprintf( /* translators: %d day number */ __( 'Case %d', 'saito-calendar-event' ), $day ) ); ?>"
+						aria-label="<?php echo esc_attr( sprintf( /* translators: %d day number */ __( 'Door %d', 'saito-calendar-event' ), $day ) ); ?>"
 					>
 						<span class="saito-ce-case-lock" aria-hidden="true"></span>
 						<span class="saito-ce-case-day"><?php echo esc_html( $day ); ?></span>
@@ -232,8 +233,8 @@ class Saito_CE_Public {
 			<?php endif; ?>
 
 			<div class="saito-ce-modal" hidden>
-				<div class="saito-ce-modal-content" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Récompense du jour', 'saito-calendar-event' ); ?>">
-					<button type="button" class="saito-ce-modal-close" aria-label="<?php esc_attr_e( 'Fermer', 'saito-calendar-event' ); ?>">&times;</button>
+				<div class="saito-ce-modal-content" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Today\'s reward', 'saito-calendar-event' ); ?>">
+					<button type="button" class="saito-ce-modal-close" aria-label="<?php esc_attr_e( 'Close', 'saito-calendar-event' ); ?>">&times;</button>
 					<div class="saito-ce-modal-body"></div>
 				</div>
 			</div>
@@ -489,7 +490,7 @@ class Saito_CE_Public {
 		$message = get_post_meta( $calendar_id, SAITO_CE_LOCKED_MESSAGE_META, true );
 		if ( '' === trim( (string) $message ) ) {
 			/* translators: %s: date de déblocage de la case. */
-			$message = __( 'Cette case n’est pas encore ouvrable. Reviens le %s !', 'saito-calendar-event' );
+			$message = __( 'This door cannot be opened yet. Come back on %s!', 'saito-calendar-event' );
 		}
 		$date = self::format_unlock_date_for_display( $unlock_date );
 		// Un message personnalisé sans %s perdait la date : on la rajoute plutôt
@@ -514,7 +515,7 @@ class Saito_CE_Public {
 		$texts   = is_array( $texts ) ? $texts : array();
 		$message = isset( $texts['expired'] ) ? trim( (string) $texts['expired'] ) : '';
 		if ( '' === $message ) {
-			$message = __( 'Cette offre n’est plus disponible : la date est passée.', 'saito-calendar-event' );
+			$message = __( 'This offer is no longer available: the date has passed.', 'saito-calendar-event' );
 		}
 		return $message;
 	}
@@ -653,21 +654,21 @@ class Saito_CE_Public {
 			self::get_state() + array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'i18n'    => array(
-					'error'         => __( 'Une erreur est survenue, réessaie.', 'saito-calendar-event' ),
-					'applied'       => __( 'Code ajouté à ton panier !', 'saito-calendar-event' ),
-					'appliedButton' => __( 'Code ajouté ✓', 'saito-calendar-event' ),
-					'applying'      => __( 'Ajout en cours…', 'saito-calendar-event' ),
-					'apply'         => __( 'Ajouter la réduction à mon panier', 'saito-calendar-event' ),
-					'expired'       => __( 'Cette offre n’est plus disponible : la date est passée.', 'saito-calendar-event' ),
-					'expiresToday'  => __( 'Dernier jour !', 'saito-calendar-event' ),
-					'today'         => __( 'Aujourd’hui', 'saito-calendar-event' ),
-					'copy'        => __( 'Copier', 'saito-calendar-event' ),
-					'copied'        => __( 'Copié !', 'saito-calendar-event' ),
-					'copyLabel'     => __( 'Copier le code promo', 'saito-calendar-event' ),
+					'error'         => __( 'An error occurred, please try again.', 'saito-calendar-event' ),
+					'applied'       => __( 'Code added to your cart!', 'saito-calendar-event' ),
+					'appliedButton' => __( 'Code added ✓', 'saito-calendar-event' ),
+					'applying'      => __( 'Adding…', 'saito-calendar-event' ),
+					'apply'         => __( 'Add the discount to my cart', 'saito-calendar-event' ),
+					'expired'       => __( 'This offer is no longer available: the date has passed.', 'saito-calendar-event' ),
+					'expiresToday'  => __( 'Last day!', 'saito-calendar-event' ),
+					'today'         => __( 'Today', 'saito-calendar-event' ),
+					'copy'        => __( 'Copy', 'saito-calendar-event' ),
+					'copied'        => __( 'Copied!', 'saito-calendar-event' ),
+					'copyLabel'     => __( 'Copy the coupon code', 'saito-calendar-event' ),
 					/* translators: %1$s: nombre de cases ouvertes, %2$s: nombre total de cases. */
-					'progress'      => __( '%1$s / %2$s cases ouvertes', 'saito-calendar-event' ),
+					'progress'      => __( '%1$s / %2$s doors opened', 'saito-calendar-event' ),
 					/* translators: %s: nombre de jours restants. */
-					'countdown'     => __( 'J-%s', 'saito-calendar-event' ),
+					'countdown'     => __( 'D-%s', 'saito-calendar-event' ),
 				),
 			)
 		);
@@ -717,7 +718,7 @@ class Saito_CE_Public {
 
 		$calendar = $calendar_id ? get_post( $calendar_id ) : null;
 		if ( ! $calendar || SAITO_CE_POST_TYPE !== $calendar->post_type ) {
-			return new WP_Error( 'invalid_calendar', __( 'Calendrier introuvable.', 'saito-calendar-event' ) );
+			return new WP_Error( 'invalid_calendar', __( 'Calendar not found.', 'saito-calendar-event' ) );
 		}
 
 		// Hors période d'affichage, le calendrier n'est pas rendu pour les
@@ -725,7 +726,7 @@ class Saito_CE_Public {
 		// page restée ouverte après la date de fin). Les éditeurs, qui le
 		// voient pour le vérifier, peuvent l'utiliser normalement.
 		if ( 'live' !== self::get_schedule_state( self::get_schedule( $calendar_id ) ) && ! current_user_can( 'edit_post', $calendar_id ) ) {
-			return new WP_Error( 'not_scheduled', __( 'Ce calendrier n’est pas disponible pour le moment.', 'saito-calendar-event' ) );
+			return new WP_Error( 'not_scheduled', __( 'This calendar is not available at the moment.', 'saito-calendar-event' ) );
 		}
 
 		$cases = get_post_meta( $calendar_id, SAITO_CE_CASES_META, true );
@@ -737,7 +738,7 @@ class Saito_CE_Public {
 			}
 		}
 
-		return new WP_Error( 'invalid_day', __( 'Case introuvable.', 'saito-calendar-event' ) );
+		return new WP_Error( 'invalid_day', __( 'Door not found.', 'saito-calendar-event' ) );
 	}
 
 	/**
@@ -852,7 +853,7 @@ class Saito_CE_Public {
 
 	public static function ajax_open_case() {
 		if ( ! self::check_rate_limit( 'open_case' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Trop de tentatives, réessaie dans une minute.', 'saito-calendar-event' ) ), 429 );
+			wp_send_json_error( array( 'message' => __( 'Too many attempts, please try again in a minute.', 'saito-calendar-event' ) ), 429 );
 		}
 
 		$case = self::get_validated_case();
@@ -930,7 +931,7 @@ class Saito_CE_Public {
 
 	public static function ajax_apply_coupon() {
 		if ( ! self::check_rate_limit( 'apply_coupon' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Trop de tentatives, réessaie dans une minute.', 'saito-calendar-event' ) ), 429 );
+			wp_send_json_error( array( 'message' => __( 'Too many attempts, please try again in a minute.', 'saito-calendar-event' ) ), 429 );
 		}
 
 		$case = self::get_validated_case();
@@ -958,22 +959,22 @@ class Saito_CE_Public {
 
 		$coupon_code = isset( $case['coupon_code'] ) ? trim( $case['coupon_code'] ) : '';
 		if ( '' === $coupon_code ) {
-			wp_send_json_error( array( 'message' => __( 'Aucun code promo associé à cette case.', 'saito-calendar-event' ) ) );
+			wp_send_json_error( array( 'message' => __( 'No coupon code is linked to this door.', 'saito-calendar-event' ) ) );
 		}
 
 		if ( ! saito_ce_is_woocommerce_active() ) {
-			wp_send_json_error( array( 'message' => __( 'WooCommerce est requis pour appliquer ce code.', 'saito-calendar-event' ) ) );
+			wp_send_json_error( array( 'message' => __( 'WooCommerce is required to apply this code.', 'saito-calendar-event' ) ) );
 		}
 
 		if ( function_exists( 'wc_load_cart' ) && ( ! WC()->cart || ! WC()->session ) ) {
 			wc_load_cart();
 		}
 		if ( ! WC()->cart ) {
-			wp_send_json_error( array( 'message' => __( 'Panier indisponible pour le moment.', 'saito-calendar-event' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Cart unavailable at the moment.', 'saito-calendar-event' ) ) );
 		}
 
 		if ( WC()->cart->has_discount( $coupon_code ) ) {
-			wp_send_json_success( array( 'message' => __( 'Ce code est déjà appliqué à ton panier.', 'saito-calendar-event' ) ) );
+			wp_send_json_success( array( 'message' => __( 'This code is already applied to your cart.', 'saito-calendar-event' ) ) );
 		}
 
 		wc_clear_notices();
@@ -990,12 +991,12 @@ class Saito_CE_Public {
 			wc_clear_notices();
 			wp_send_json_error(
 				array(
-					'message' => $messages ? implode( ' ', $messages ) : __( 'Ce code n’a pas pu être appliqué.', 'saito-calendar-event' ),
+					'message' => $messages ? implode( ' ', $messages ) : __( 'This code could not be applied.', 'saito-calendar-event' ),
 				)
 			);
 		}
 
 		wc_clear_notices();
-		wp_send_json_success( array( 'message' => __( 'Code ajouté à ton panier !', 'saito-calendar-event' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Code added to your cart!', 'saito-calendar-event' ) ) );
 	}
 }
