@@ -1,10 +1,11 @@
 === Saito Calendar Event ===
 Contributors: lucastsl
+Donate link: https://buymeacoffee.com/lucastsl
 Tags: advent calendar, christmas calendar, christmas countdown, promo calendar, xmas
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +84,9 @@ Deleting the plugin from the Plugins screen removes the calendars it created and
 3. The Floral white and gold design on a phone.
 
 == Changelog ==
+
+= 1.1.6 =
+* New "Buy me a coffee" link next to the plugin on the Plugins screen, for those who want to support its development.
 
 = 1.1.5 =
 * Plugin page: more precise tags and description, to make the plugin easier to find. No change in how it works.
