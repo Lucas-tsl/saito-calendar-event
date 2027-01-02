@@ -270,7 +270,7 @@
 		var isPast = !! date && date < todayIso();
 		$modal.find( '.saito-ce-field-coupon' )
 			.prop( 'readonly', isPast )
-			.attr( 'title', isPast ? __( 'Date de déblocage déjà passée : code promo verrouillé.', 'saito-calendar-event' ) : '' );
+			.attr( 'title', isPast ? __( 'Unlock date already passed: coupon code locked.', 'saito-calendar-event' ) : '' );
 		// La raison du verrouillage doit rester visible sans survol (admin
 		// non technique qui ne passerait pas forcément la souris dessus) :
 		// un simple attribut title serait trop peu découvrable.
@@ -363,7 +363,7 @@
 		$card.find( '.saito-ce-admin-card-day' ).text( day || '?' );
 
 		var date = $modal.find( '.saito-ce-field-date' ).val();
-		$card.find( '.saito-ce-admin-card-date' ).text( date || __( 'Pas de date', 'saito-calendar-event' ) );
+		$card.find( '.saito-ce-admin-card-date' ).text( date || __( 'No date', 'saito-calendar-event' ) );
 
 		var coupon = $modal.find( '.saito-ce-field-coupon' ).val();
 		$card.find( '.saito-ce-admin-card-coupon' ).text( coupon || '' ).prop( 'hidden', ! coupon );
@@ -527,7 +527,7 @@
 				var dayB = findModal( $( event.swapItem ) ).find( '.saito-ce-field-day' ).val();
 				$( '.saito-ce-dnd-feedback' ).text(
 					/* translators: 1, 2: numéros des cases. */
-					sprintf( __( 'Contenu des cases %1$s et %2$s échangé. Pensez à enregistrer.', 'saito-calendar-event' ), dayB, dayA )
+					sprintf( __( 'Content of doors %1$s and %2$s swapped. Remember to save.', 'saito-calendar-event' ), dayB, dayA )
 				);
 				rebuildPreviewCases();
 			},
@@ -639,8 +639,8 @@
 		var day = $modal.find( '.saito-ce-field-day' ).val();
 		var question = day
 			/* translators: %s: numéro de la case. */
-			? sprintf( __( 'Supprimer la case %s ? Cette action est irréversible une fois le calendrier enregistré.', 'saito-calendar-event' ), day )
-			: __( 'Supprimer cette case ? Cette action est irréversible une fois le calendrier enregistré.', 'saito-calendar-event' );
+			? sprintf( __( 'Delete door %s? This cannot be undone once the calendar is saved.', 'saito-calendar-event' ), day )
+			: __( 'Delete this door? This cannot be undone once the calendar is saved.', 'saito-calendar-event' );
 
 		// Suppression immédiate et sans confirmation jusqu'ici : un clic
 		// malheureux effaçait irrémédiablement toute la saisie de la case
@@ -662,7 +662,7 @@
 		feedback.text( '' );
 
 		if ( ! fileInput.files || ! fileInput.files[ 0 ] ) {
-			feedback.text( __( 'Choisis d’abord un fichier .json.', 'saito-calendar-event' ) );
+			feedback.text( __( 'Choose a .json file first.', 'saito-calendar-event' ) );
 			return;
 		}
 
@@ -672,12 +672,12 @@
 			try {
 				data = JSON.parse( event.target.result );
 			} catch {
-				feedback.text( __( 'Fichier JSON invalide.', 'saito-calendar-event' ) );
+				feedback.text( __( 'Invalid JSON file.', 'saito-calendar-event' ) );
 				return;
 			}
 
 			if ( ! data || ! Array.isArray( data.cases ) ) {
-				feedback.text( __( 'Ce fichier ne contient pas de calendrier valide (champ "cases" manquant).', 'saito-calendar-event' ) );
+				feedback.text( __( 'This file does not contain a valid calendar ("cases" field missing).', 'saito-calendar-event' ) );
 				return;
 			}
 
@@ -700,7 +700,7 @@
 			rebuildPreviewCases();
 			feedback.text( sprintf(
 				/* translators: %d: nombre de cases. */
-				__( '%d case(s) importée(s). Pense à cliquer sur "Publier"/"Mettre à jour" pour enregistrer.', 'saito-calendar-event' ),
+				__( '%d door(s) imported. Remember to click "Publish"/"Update" to save.', 'saito-calendar-event' ),
 				data.cases.length
 			) );
 		};
@@ -794,10 +794,10 @@
 		var message = incomplete.length > 1
 			? sprintf(
 				/* translators: %d: nombre de cases. */
-				__( '%d cases ont un code promo renseigné mais aucune date de déblocage : elles ne seront jamais proposées aux visiteurs. Enregistrer malgré tout ?', 'saito-calendar-event' ),
+				__( '%d doors have a coupon code but no unlock date: they will never be offered to visitors. Save anyway?', 'saito-calendar-event' ),
 				incomplete.length
 			)
-			: __( 'Une case a un code promo renseigné mais aucune date de déblocage : elle ne sera jamais proposée aux visiteurs. Enregistrer malgré tout ?', 'saito-calendar-event' );
+			: __( 'One door has a coupon code but no unlock date: it will never be offered to visitors. Save anyway?', 'saito-calendar-event' );
 
 		if ( window.confirm( message ) ) {
 			return;

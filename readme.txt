@@ -5,7 +5,7 @@ Tags: advent calendar, christmas calendar, christmas countdown, promo calendar, 
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,7 +40,7 @@ Use it as a Christmas calendar, a Christmas countdown (one door a day until Xmas
 * Coupon helper: suggestions from your published WooCommerce coupons (discount, status, expiry), and a warning if a code does not exist, is used up, has expired or expires before the door's date.
 * Scheduling: show the calendar only between two dates, with an optional "coming soon" and "it's over" message.
 * All visitor texts can be customized; calendars can be exported/imported as JSON and duplicated from one year to the next.
-* Insert a calendar with the **"Calendrier à cases" block** or the `[saito_calendar_event id="123"]` shortcode.
+* Insert a calendar with the **"Door calendar" block** or the `[saito_calendar_event id="123"]` shortcode.
 
 **Requirements**
 
@@ -52,8 +52,8 @@ The admin interface and default visitor texts are in French and English, followi
 
 1. Upload the `saito-calendar-event` folder to `/wp-content/plugins/`, or install the plugin from the **Plugins → Add New** screen.
 2. Activate the plugin.
-3. Go to **Saito → Calendriers → Ajouter**, set up the doors (date, reward, optional coupon), choose a design and publish.
-4. Insert the calendar in a page with the "Calendrier à cases" block, or with the shortcode shown in the "Utilisation" tab: `[saito_calendar_event id="123"]`.
+3. Go to **Saito → Calendars → Add a calendar**, set up the doors (date, reward, optional coupon), choose a design and publish.
+4. Insert the calendar in a page with the "Door calendar" block, or with the shortcode shown in the "Usage" tab: `[saito_calendar_event id="123"]`.
 
 == Frequently Asked Questions ==
 
@@ -84,6 +84,10 @@ Deleting the plugin from the Plugins screen removes the calendars it created and
 3. The Floral white and gold design on a phone.
 
 == Changelog ==
+
+= 1.1.7 =
+* The texts of the plugin are now written in English, so that it can be translated into any language on translate.wordpress.org. French is still built in: nothing changes on a French site.
+* On sites in another language without a translation yet, texts now appear in English instead of French.
 
 = 1.1.6 =
 * New "Buy me a coffee" link next to the plugin on the Plugins screen, for those who want to support its development.

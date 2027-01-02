@@ -105,32 +105,32 @@ class Saito_CE_Admin {
 				'mosaic'      => array(
 					'styles'  => array_values( array_filter( array( 'sparkle', 'floral-blue', 'floral-gold', 'floral-duo' ), array( 'Saito_CE_Public', 'is_mosaic_style' ) ) ),
 					'layout'  => Saito_CE_Public::MOSAIC_LAYOUT,
-					'today'   => __( 'Aujourd’hui', 'saito-calendar-event' ),
+					'today'   => __( 'Today', 'saito-calendar-event' ),
 				),
 				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
 				'searchNonce' => wp_create_nonce( 'saito_ce_search_products' ),
 				'i18n'        => array(
-					'couponValid'        => __( 'Valide', 'saito-calendar-event' ),
-					'couponStatusExpired' => __( 'Expiré', 'saito-calendar-event' ),
-					'couponStatusUsedUp' => __( 'Épuisé', 'saito-calendar-event' ),
+					'couponValid'        => __( 'Valid', 'saito-calendar-event' ),
+					'couponStatusExpired' => __( 'Expired', 'saito-calendar-event' ),
+					'couponStatusUsedUp' => __( 'Used up', 'saito-calendar-event' ),
 					/* translators: %s: date d'expiration. */
-					'couponExpiresOn'    => __( 'expire le %s', 'saito-calendar-event' ),
-					'couponNoExpiry'     => __( 'sans date d’expiration', 'saito-calendar-event' ),
-					'couponNoMatch'      => __( 'Aucun code WooCommerce ne correspond. Vérifiez qu’il est créé et publié dans Marketing → Codes promo.', 'saito-calendar-event' ),
+					'couponExpiresOn'    => __( 'expires on %s', 'saito-calendar-event' ),
+					'couponNoExpiry'     => __( 'no expiry date', 'saito-calendar-event' ),
+					'couponNoMatch'      => __( 'No WooCommerce coupon matches. Check that it has been created and published in Marketing → Coupons.', 'saito-calendar-event' ),
 					/* translators: %d: nombre de codes. */
-					'couponCount'        => __( '%d code(s) WooCommerce', 'saito-calendar-event' ),
-					'productTooShort'    => __( 'Tapez au moins 2 lettres du nom du produit…', 'saito-calendar-event' ),
-					'productSearching'   => __( 'Recherche…', 'saito-calendar-event' ),
-					'productNoResults'   => __( 'Aucun produit trouvé.', 'saito-calendar-event' ),
-					'productInStock'     => __( 'En stock', 'saito-calendar-event' ),
-					'productOutOfStock'  => __( 'Rupture', 'saito-calendar-event' ),
-					'couponUnknown' => __( 'Ce code n’existe pas dans WooCommerce (ou n’est pas publié) : le bouton « Ajouter la réduction » échouera.', 'saito-calendar-event' ),
+					'couponCount'        => __( '%d WooCommerce coupon(s)', 'saito-calendar-event' ),
+					'productTooShort'    => __( 'Type at least 2 letters of the product name…', 'saito-calendar-event' ),
+					'productSearching'   => __( 'Searching…', 'saito-calendar-event' ),
+					'productNoResults'   => __( 'No products found.', 'saito-calendar-event' ),
+					'productInStock'     => __( 'In stock', 'saito-calendar-event' ),
+					'productOutOfStock'  => __( 'Out of stock', 'saito-calendar-event' ),
+					'couponUnknown' => __( 'This code does not exist in WooCommerce (or is not published): the "Add the discount" button will fail.', 'saito-calendar-event' ),
 					/* translators: %s: date d'expiration du code promo. */
-					'couponExpired' => __( 'Ce code a expiré dans WooCommerce le %s.', 'saito-calendar-event' ),
+					'couponExpired' => __( 'This code expired in WooCommerce on %s.', 'saito-calendar-event' ),
 					/* translators: %s: date d'expiration du code promo. */
-					'couponExpiresBefore' => __( 'Ce code expire le %s dans WooCommerce, avant la date de déblocage de la case.', 'saito-calendar-event' ),
-					'couponUsedUp'  => __( 'Ce code a atteint sa limite d’utilisation dans WooCommerce.', 'saito-calendar-event' ),
-					'couponOk'      => __( 'Code trouvé dans WooCommerce.', 'saito-calendar-event' ),
+					'couponExpiresBefore' => __( 'This code expires on %s in WooCommerce, before the door\'s unlock date.', 'saito-calendar-event' ),
+					'couponUsedUp'  => __( 'This code has reached its usage limit in WooCommerce.', 'saito-calendar-event' ),
+					'couponOk'      => __( 'Code found in WooCommerce.', 'saito-calendar-event' ),
 				),
 			)
 		);
@@ -211,7 +211,7 @@ class Saito_CE_Admin {
 	public static function add_meta_boxes() {
 		add_meta_box(
 			'saito_ce_tabs',
-			__( 'Calendrier', 'saito-calendar-event' ),
+			__( 'Calendar', 'saito-calendar-event' ),
 			array( __CLASS__, 'render_tabs_box' ),
 			SAITO_CE_POST_TYPE,
 			'normal',
@@ -236,11 +236,11 @@ class Saito_CE_Admin {
 	public static function render_tabs_box( $post ) {
 		wp_nonce_field( self::NONCE_ACTION, self::NONCE_NAME );
 		$tabs = array(
-			'cases'      => __( 'Cases', 'saito-calendar-event' ),
-			'appearance' => __( 'Apparence', 'saito-calendar-event' ),
-			'texts'      => __( 'Textes', 'saito-calendar-event' ),
-			'schedule'   => __( 'Programmation', 'saito-calendar-event' ),
-			'usage'      => __( 'Utilisation', 'saito-calendar-event' ),
+			'cases'      => __( 'Doors', 'saito-calendar-event' ),
+			'appearance' => __( 'Appearance', 'saito-calendar-event' ),
+			'texts'      => __( 'Texts', 'saito-calendar-event' ),
+			'schedule'   => __( 'Schedule', 'saito-calendar-event' ),
+			'usage'      => __( 'Usage', 'saito-calendar-event' ),
 		);
 		?>
 		<div class="saito-ce-admin-tabs">
@@ -283,48 +283,48 @@ class Saito_CE_Admin {
 		$schedule = Saito_CE_Public::get_schedule( $post->ID );
 		$state    = Saito_CE_Public::get_schedule_state( $schedule );
 		$labels   = array(
-			'before' => __( 'Pas encore visible par les visiteurs.', 'saito-calendar-event' ),
-			'live'   => __( 'Visible par les visiteurs (si le calendrier est publié et placé sur une page).', 'saito-calendar-event' ),
-			'after'  => __( 'Plus visible par les visiteurs : période d’affichage terminée.', 'saito-calendar-event' ),
+			'before' => __( 'Not visible to visitors yet.', 'saito-calendar-event' ),
+			'live'   => __( 'Visible to visitors (if the calendar is published and placed on a page).', 'saito-calendar-event' ),
+			'after'  => __( 'No longer visible to visitors: display period ended.', 'saito-calendar-event' ),
 		);
 		?>
 		<p class="saito-ce-schedule-status is-<?php echo esc_attr( $state ); ?>">
-			<strong><?php esc_html_e( 'Aujourd’hui :', 'saito-calendar-event' ); ?></strong>
+			<strong><?php esc_html_e( 'Today:', 'saito-calendar-event' ); ?></strong>
 			<?php echo esc_html( $labels[ $state ] ); ?>
-			<span class="description"><?php esc_html_e( '(selon les dates enregistrées)', 'saito-calendar-event' ); ?></span>
+			<span class="description"><?php esc_html_e( '(based on the saved dates)', 'saito-calendar-event' ); ?></span>
 		</p>
 		<table class="form-table">
 			<tr>
-				<th><label for="saito_ce_schedule_start"><?php esc_html_e( 'Afficher à partir du', 'saito-calendar-event' ); ?></label></th>
+				<th><label for="saito_ce_schedule_start"><?php esc_html_e( 'Display from', 'saito-calendar-event' ); ?></label></th>
 				<td>
 					<input type="date" id="saito_ce_schedule_start" name="saito_ce_schedule[start]" value="<?php echo esc_attr( $schedule['start'] ); ?>">
-					<p class="description"><?php esc_html_e( 'Vide = visible dès la publication.', 'saito-calendar-event' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Empty = visible as soon as it is published.', 'saito-calendar-event' ); ?></p>
 				</td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_schedule_end"><?php esc_html_e( 'Jusqu’au (inclus)', 'saito-calendar-event' ); ?></label></th>
+				<th><label for="saito_ce_schedule_end"><?php esc_html_e( 'Until (inclusive)', 'saito-calendar-event' ); ?></label></th>
 				<td>
 					<input type="date" id="saito_ce_schedule_end" name="saito_ce_schedule[end]" value="<?php echo esc_attr( $schedule['end'] ); ?>" min="<?php echo esc_attr( $schedule['start'] ); ?>">
-					<p class="description"><?php esc_html_e( 'Vide = visible sans limite de fin.', 'saito-calendar-event' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Empty = visible with no end date.', 'saito-calendar-event' ); ?></p>
 				</td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_schedule_before"><?php esc_html_e( 'Message avant le début', 'saito-calendar-event' ); ?></label></th>
+				<th><label for="saito_ce_schedule_before"><?php esc_html_e( 'Message before the start', 'saito-calendar-event' ); ?></label></th>
 				<td>
 					<?php /* translators: %s: date de début d'affichage (exemple de message). */ ?>
-					<input type="text" class="large-text" id="saito_ce_schedule_before" name="saito_ce_schedule[before_message]" value="<?php echo esc_attr( $schedule['before_message'] ); ?>" placeholder="<?php esc_attr_e( 'Le calendrier de l’Avent ouvre ses portes le %s, à très vite !', 'saito-calendar-event' ); ?>">
-					<p class="description"><?php /* translators: %s: marqueur littéral à recopier dans le message, à ne pas traduire. */ esc_html_e( 'Affiché à la place du calendrier avant son ouverture. %s est remplacé par la date de début. Vide = rien n’est affiché.', 'saito-calendar-event' ); ?></p>
+					<input type="text" class="large-text" id="saito_ce_schedule_before" name="saito_ce_schedule[before_message]" value="<?php echo esc_attr( $schedule['before_message'] ); ?>" placeholder="<?php esc_attr_e( 'The advent calendar opens its doors on %s, see you soon!', 'saito-calendar-event' ); ?>">
+					<p class="description"><?php /* translators: %s: marqueur littéral à recopier dans le message, à ne pas traduire. */ esc_html_e( 'Displayed instead of the calendar before it opens. %s is replaced with the start date. Empty = nothing is displayed.', 'saito-calendar-event' ); ?></p>
 				</td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_schedule_after"><?php esc_html_e( 'Message après la fin', 'saito-calendar-event' ); ?></label></th>
+				<th><label for="saito_ce_schedule_after"><?php esc_html_e( 'Message after the end', 'saito-calendar-event' ); ?></label></th>
 				<td>
-					<input type="text" class="large-text" id="saito_ce_schedule_after" name="saito_ce_schedule[after_message]" value="<?php echo esc_attr( $schedule['after_message'] ); ?>" placeholder="<?php esc_attr_e( 'Le calendrier est terminé, merci d’avoir joué ! Rendez-vous l’année prochaine.', 'saito-calendar-event' ); ?>">
-					<p class="description"><?php /* translators: %s: marqueur littéral à recopier dans le message, à ne pas traduire. */ esc_html_e( 'Affiché à la place du calendrier une fois la période terminée. %s est remplacé par la date de fin. Vide = rien n’est affiché.', 'saito-calendar-event' ); ?></p>
+					<input type="text" class="large-text" id="saito_ce_schedule_after" name="saito_ce_schedule[after_message]" value="<?php echo esc_attr( $schedule['after_message'] ); ?>" placeholder="<?php esc_attr_e( 'The calendar is over, thanks for playing! See you next year.', 'saito-calendar-event' ); ?>">
+					<p class="description"><?php /* translators: %s: marqueur littéral à recopier dans le message, à ne pas traduire. */ esc_html_e( 'Displayed instead of the calendar once the period is over. %s is replaced with the end date. Empty = nothing is displayed.', 'saito-calendar-event' ); ?></p>
 				</td>
 			</tr>
 		</table>
-		<p class="description"><?php esc_html_e( 'En tant qu’éditeur, vous voyez toujours le calendrier sur le site, avec un bandeau qui rappelle s’il est masqué aux visiteurs.', 'saito-calendar-event' ); ?></p>
+		<p class="description"><?php esc_html_e( 'As an editor, you always see the calendar on the site, with a banner reminding you if it is hidden from visitors.', 'saito-calendar-event' ); ?></p>
 		<?php
 	}
 
@@ -344,65 +344,65 @@ class Saito_CE_Admin {
 		);
 		?>
 		<p>
-			<label for="saito_ce_style"><strong><?php esc_html_e( 'Habillage visuel de base', 'saito-calendar-event' ); ?></strong></label><br>
+			<label for="saito_ce_style"><strong><?php esc_html_e( 'Base visual style', 'saito-calendar-event' ); ?></strong></label><br>
 			<select name="saito_ce_style" id="saito_ce_style">
-				<option value="noel" <?php selected( $style, 'noel' ); ?>><?php esc_html_e( 'Noël (rouge et vert)', 'saito-calendar-event' ); ?></option>
-				<option value="neutre" <?php selected( $style, 'neutre' ); ?>><?php esc_html_e( 'Neutre', 'saito-calendar-event' ); ?></option>
-				<option value="editorial" <?php selected( $style, 'editorial' ); ?>><?php esc_html_e( 'Éditorial (aplats, typographie à empattements, cases de tailles variées)', 'saito-calendar-event' ); ?></option>
-				<option value="sparkle" <?php selected( $style, 'sparkle' ); ?>><?php esc_html_e( 'Étincelles (rouge corail et or, portes en mosaïque)', 'saito-calendar-event' ); ?></option>
-				<option value="floral-blue" <?php selected( $style, 'floral-blue' ); ?>><?php esc_html_e( 'Floral bleu et argent (portes en mosaïque)', 'saito-calendar-event' ); ?></option>
-				<option value="floral-gold" <?php selected( $style, 'floral-gold' ); ?>><?php esc_html_e( 'Floral blanc et or (portes en mosaïque)', 'saito-calendar-event' ); ?></option>
-				<option value="floral-duo" <?php selected( $style, 'floral-duo' ); ?>><?php esc_html_e( 'Floral duo : portes bleu et argent, blanc et or (mosaïque)', 'saito-calendar-event' ); ?></option>
+				<option value="noel" <?php selected( $style, 'noel' ); ?>><?php esc_html_e( 'Christmas (red and green)', 'saito-calendar-event' ); ?></option>
+				<option value="neutre" <?php selected( $style, 'neutre' ); ?>><?php esc_html_e( 'Neutral', 'saito-calendar-event' ); ?></option>
+				<option value="editorial" <?php selected( $style, 'editorial' ); ?>><?php esc_html_e( 'Editorial (flat colors, serif typography, doors of varying sizes)', 'saito-calendar-event' ); ?></option>
+				<option value="sparkle" <?php selected( $style, 'sparkle' ); ?>><?php esc_html_e( 'Sparkles (coral red and gold, mosaic doors)', 'saito-calendar-event' ); ?></option>
+				<option value="floral-blue" <?php selected( $style, 'floral-blue' ); ?>><?php esc_html_e( 'Blue and silver floral (mosaic doors)', 'saito-calendar-event' ); ?></option>
+				<option value="floral-gold" <?php selected( $style, 'floral-gold' ); ?>><?php esc_html_e( 'White and gold floral (mosaic doors)', 'saito-calendar-event' ); ?></option>
+				<option value="floral-duo" <?php selected( $style, 'floral-duo' ); ?>><?php esc_html_e( 'Floral duo: blue and silver, white and gold doors (mosaic)', 'saito-calendar-event' ); ?></option>
 			</select>
 		</p>
 		<p>
 			<input type="hidden" name="saito_ce_show_header" value="0">
 			<label>
 				<input type="checkbox" id="saito_ce_show_header" name="saito_ce_show_header" value="1" <?php checked( '0' !== get_post_meta( $post->ID, SAITO_CE_HEADER_META, true ) ); ?>>
-				<?php esc_html_e( 'Afficher un en-tête au-dessus de la grille', 'saito-calendar-event' ); ?>
+				<?php esc_html_e( 'Display a header above the grid', 'saito-calendar-event' ); ?>
 			</label>
-			<br><span class="description"><?php esc_html_e( 'Habillages en mosaïque uniquement. L’en-tête reprend le titre du calendrier ; décochez si la page affiche déjà un titre.', 'saito-calendar-event' ); ?></span>
+			<br><span class="description"><?php esc_html_e( 'Mosaic styles only. The header uses the calendar title; uncheck if the page already displays a title.', 'saito-calendar-event' ); ?></span>
 		</p>
 		<p>
-			<label for="saito_ce_header_subtitle"><strong><?php esc_html_e( 'Sous-titre de l’en-tête (optionnel)', 'saito-calendar-event' ); ?></strong></label><br>
-			<input type="text" id="saito_ce_header_subtitle" name="saito_ce_header_subtitle" value="<?php echo esc_attr( get_post_meta( $post->ID, SAITO_CE_SUBTITLE_META, true ) ); ?>" style="width:100%;max-width:480px;" placeholder="<?php esc_attr_e( 'Calendrier de l’Avent', 'saito-calendar-event' ); ?>">
+			<label for="saito_ce_header_subtitle"><strong><?php esc_html_e( 'Header subtitle (optional)', 'saito-calendar-event' ); ?></strong></label><br>
+			<input type="text" id="saito_ce_header_subtitle" name="saito_ce_header_subtitle" value="<?php echo esc_attr( get_post_meta( $post->ID, SAITO_CE_SUBTITLE_META, true ) ); ?>" style="width:100%;max-width:480px;" placeholder="<?php esc_attr_e( 'Advent calendar', 'saito-calendar-event' ); ?>">
 		</p>
 
 		<p class="description">
-			<?php esc_html_e( 'Les champs ci-dessous sont optionnels et remplacent l’habillage de base quand ils sont renseignés. Laissez vide pour garder les couleurs par défaut de l’habillage choisi.', 'saito-calendar-event' ); ?>
+			<?php esc_html_e( 'The fields below are optional and override the base style when filled in. Leave empty to keep the default colors of the chosen style.', 'saito-calendar-event' ); ?>
 		</p>
 		<table class="form-table">
 			<tr>
-				<th><label for="saito_ce_color_accent"><?php esc_html_e( 'Couleur des cases', 'saito-calendar-event' ); ?></label></th>
+				<th><label for="saito_ce_color_accent"><?php esc_html_e( 'Door color', 'saito-calendar-event' ); ?></label></th>
 				<td><input type="text" class="saito-ce-color-field" id="saito_ce_color_accent" name="saito_ce_colors[accent]" value="<?php echo esc_attr( $colors['accent'] ); ?>" data-default-color=""></td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_color_accent_dark"><?php esc_html_e( 'Couleur des cases ouvertes', 'saito-calendar-event' ); ?></label></th>
+				<th><label for="saito_ce_color_accent_dark"><?php esc_html_e( 'Opened door color', 'saito-calendar-event' ); ?></label></th>
 				<td><input type="text" class="saito-ce-color-field" id="saito_ce_color_accent_dark" name="saito_ce_colors[accent_dark]" value="<?php echo esc_attr( $colors['accent_dark'] ); ?>" data-default-color=""></td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_color_bg"><?php esc_html_e( 'Couleur de fond de la grille', 'saito-calendar-event' ); ?></label></th>
+				<th><label for="saito_ce_color_bg"><?php esc_html_e( 'Grid background color', 'saito-calendar-event' ); ?></label></th>
 				<td><input type="text" class="saito-ce-color-field" id="saito_ce_color_bg" name="saito_ce_colors[bg]" value="<?php echo esc_attr( $colors['bg'] ); ?>" data-default-color=""></td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_color_text"><?php esc_html_e( 'Couleur du texte des cases', 'saito-calendar-event' ); ?></label></th>
+				<th><label for="saito_ce_color_text"><?php esc_html_e( 'Door text color', 'saito-calendar-event' ); ?></label></th>
 				<td><input type="text" class="saito-ce-color-field" id="saito_ce_color_text" name="saito_ce_colors[text]" value="<?php echo esc_attr( $colors['text'] ); ?>" data-default-color=""></td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_radius"><?php esc_html_e( 'Arrondi des coins (px)', 'saito-calendar-event' ); ?></label></th>
+				<th><label for="saito_ce_radius"><?php esc_html_e( 'Corner radius (px)', 'saito-calendar-event' ); ?></label></th>
 				<td><input type="number" min="0" max="100" id="saito_ce_radius" name="saito_ce_colors[radius]" value="<?php echo esc_attr( $colors['radius'] ); ?>" placeholder="6" style="width:100px;"></td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_border"><?php esc_html_e( 'Bordure des cases (CSS)', 'saito-calendar-event' ); ?></label></th>
+				<th><label for="saito_ce_border"><?php esc_html_e( 'Door border (CSS)', 'saito-calendar-event' ); ?></label></th>
 				<td>
 					<input type="text" id="saito_ce_border" name="saito_ce_colors[border]" value="<?php echo esc_attr( $colors['border'] ); ?>" placeholder="2px solid #ffffff" style="width:220px;">
-					<p class="description"><?php esc_html_e( 'Ex. : 2px solid #ffffff', 'saito-calendar-event' ); ?></p>
+					<p class="description"><?php esc_html_e( 'E.g. 2px solid #ffffff', 'saito-calendar-event' ); ?></p>
 				</td>
 			</tr>
 		</table>
 
 		<hr>
-		<p><strong><?php esc_html_e( 'Aperçu', 'saito-calendar-event' ); ?></strong></p>
+		<p><strong><?php esc_html_e( 'Preview', 'saito-calendar-event' ); ?></strong></p>
 		<?php
 		$preview_style      = Saito_CE_Public::build_style_declarations( $colors );
 		$preview_style_attr = $preview_style ? implode( ';', $preview_style ) : '';
@@ -454,9 +454,9 @@ class Saito_CE_Admin {
 		</div>
 		<p class="description">
 			<?php if ( $preview_cases ) : ?>
-				<?php esc_html_e( 'Aperçu basé sur les cases déjà enregistrées (verrouillée / ouvrable aujourd’hui / expirée, selon la date du jour — une case n’est ouvrable que le jour exact de son déblocage). L’habillage et les couleurs se mettent à jour en direct ; un ajout/retrait de case doit d’abord être enregistré pour apparaître ici.', 'saito-calendar-event' ); ?>
+				<?php esc_html_e( 'Preview based on the doors already saved (locked / can be opened today / expired, depending on today\'s date; a door can only be opened on its exact unlock day). The style and colors update live; an added or removed door must be saved first to appear here.', 'saito-calendar-event' ); ?>
 			<?php else : ?>
-				<?php esc_html_e( 'Aucune case enregistrée pour le moment : exemple générique ci-dessus. L’habillage et les couleurs se mettent à jour en direct pendant que vous modifiez les réglages.', 'saito-calendar-event' ); ?>
+				<?php esc_html_e( 'No doors saved yet: generic example above. The style and colors update live as you change the settings.', 'saito-calendar-event' ); ?>
 			<?php endif; ?>
 		</p>
 		<?php
@@ -471,18 +471,18 @@ class Saito_CE_Admin {
 		$locked_message = get_post_meta( $post->ID, SAITO_CE_LOCKED_MESSAGE_META, true );
 		?>
 		<p>
-			<label for="saito_ce_locked_message"><strong><?php esc_html_e( 'Message affiché sur une case pas encore ouvrable', 'saito-calendar-event' ); ?></strong></label><br>
+			<label for="saito_ce_locked_message"><strong><?php esc_html_e( 'Message displayed on a door that cannot be opened yet', 'saito-calendar-event' ); ?></strong></label><br>
 			<input
 				type="text"
 				id="saito_ce_locked_message"
 				name="saito_ce_locked_message"
 				value="<?php echo esc_attr( $locked_message ); ?>"
 				style="width:100%;max-width:480px;"
-				placeholder="<?php /* translators: %s: date de déblocage de la case. */ esc_attr_e( 'Cette case n’est pas encore ouvrable. Reviens le %s !', 'saito-calendar-event' ); ?>"
+				placeholder="<?php /* translators: %s: date de déblocage de la case. */ esc_attr_e( 'This door cannot be opened yet. Come back on %s!', 'saito-calendar-event' ); ?>"
 			>
 		</p>
 		<p class="description">
-			<?php /* translators: %s: marqueur littéral à recopier dans le message, à ne pas traduire. */ esc_html_e( 'Laissez vide pour garder le message par défaut. Le marqueur %s sera remplacé par la date de déblocage (ex. 20 septembre 2026) ; sans ce marqueur, la date est ajoutée à la fin du message.', 'saito-calendar-event' ); ?>
+			<?php /* translators: %s: marqueur littéral à recopier dans le message, à ne pas traduire. */ esc_html_e( 'Leave empty to keep the default message. The %s placeholder will be replaced with the unlock date (e.g. September 20, 2026); without this placeholder, the date is added at the end of the message.', 'saito-calendar-event' ); ?>
 		</p>
 
 		<?php
@@ -501,50 +501,50 @@ class Saito_CE_Admin {
 			)
 		);
 		?>
-		<p><strong><?php esc_html_e( 'Textes personnalisés (optionnel)', 'saito-calendar-event' ); ?></strong></p>
+		<p><strong><?php esc_html_e( 'Custom texts (optional)', 'saito-calendar-event' ); ?></strong></p>
 		<p class="description">
-			<?php esc_html_e( 'Laissez un champ vide pour garder le texte par défaut correspondant.', 'saito-calendar-event' ); ?>
+			<?php esc_html_e( 'Leave a field empty to keep the corresponding default text.', 'saito-calendar-event' ); ?>
 		</p>
 		<table class="form-table">
 			<tr>
-				<th><label for="saito_ce_text_apply"><?php esc_html_e( 'Bouton "Ajouter au panier"', 'saito-calendar-event' ); ?></label></th>
-				<td><input type="text" id="saito_ce_text_apply" name="saito_ce_texts[apply]" value="<?php echo esc_attr( $texts['apply'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'Ajouter la réduction à mon panier', 'saito-calendar-event' ); ?>"></td>
+				<th><label for="saito_ce_text_apply"><?php esc_html_e( '"Add to cart" button', 'saito-calendar-event' ); ?></label></th>
+				<td><input type="text" id="saito_ce_text_apply" name="saito_ce_texts[apply]" value="<?php echo esc_attr( $texts['apply'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'Add the discount to my cart', 'saito-calendar-event' ); ?>"></td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_text_applying"><?php esc_html_e( 'Bouton pendant l’ajout', 'saito-calendar-event' ); ?></label></th>
-				<td><input type="text" id="saito_ce_text_applying" name="saito_ce_texts[applying]" value="<?php echo esc_attr( $texts['applying'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'Ajout en cours…', 'saito-calendar-event' ); ?>"></td>
+				<th><label for="saito_ce_text_applying"><?php esc_html_e( 'Button while adding', 'saito-calendar-event' ); ?></label></th>
+				<td><input type="text" id="saito_ce_text_applying" name="saito_ce_texts[applying]" value="<?php echo esc_attr( $texts['applying'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'Adding…', 'saito-calendar-event' ); ?>"></td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_text_applied_button"><?php esc_html_e( 'Bouton après ajout réussi', 'saito-calendar-event' ); ?></label></th>
-				<td><input type="text" id="saito_ce_text_applied_button" name="saito_ce_texts[appliedButton]" value="<?php echo esc_attr( $texts['appliedButton'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'Code ajouté ✓', 'saito-calendar-event' ); ?>"></td>
+				<th><label for="saito_ce_text_applied_button"><?php esc_html_e( 'Button after a successful add', 'saito-calendar-event' ); ?></label></th>
+				<td><input type="text" id="saito_ce_text_applied_button" name="saito_ce_texts[appliedButton]" value="<?php echo esc_attr( $texts['appliedButton'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'Code added ✓', 'saito-calendar-event' ); ?>"></td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_text_applied"><?php esc_html_e( 'Message de succès', 'saito-calendar-event' ); ?></label></th>
-				<td><input type="text" id="saito_ce_text_applied" name="saito_ce_texts[applied]" value="<?php echo esc_attr( $texts['applied'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'Code ajouté à ton panier !', 'saito-calendar-event' ); ?>"></td>
+				<th><label for="saito_ce_text_applied"><?php esc_html_e( 'Success message', 'saito-calendar-event' ); ?></label></th>
+				<td><input type="text" id="saito_ce_text_applied" name="saito_ce_texts[applied]" value="<?php echo esc_attr( $texts['applied'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'Code added to your cart!', 'saito-calendar-event' ); ?>"></td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_text_error"><?php esc_html_e( 'Message d’erreur générique', 'saito-calendar-event' ); ?></label></th>
-				<td><input type="text" id="saito_ce_text_error" name="saito_ce_texts[error]" value="<?php echo esc_attr( $texts['error'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'Une erreur est survenue, réessaie.', 'saito-calendar-event' ); ?>"></td>
+				<th><label for="saito_ce_text_error"><?php esc_html_e( 'Generic error message', 'saito-calendar-event' ); ?></label></th>
+				<td><input type="text" id="saito_ce_text_error" name="saito_ce_texts[error]" value="<?php echo esc_attr( $texts['error'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'An error occurred, please try again.', 'saito-calendar-event' ); ?>"></td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_text_expired"><?php esc_html_e( 'Message si la date d’une case est passée', 'saito-calendar-event' ); ?></label></th>
+				<th><label for="saito_ce_text_expired"><?php esc_html_e( 'Message if a door\'s date has passed', 'saito-calendar-event' ); ?></label></th>
 				<td>
-					<input type="text" id="saito_ce_text_expired" name="saito_ce_texts[expired]" value="<?php echo esc_attr( $texts['expired'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'Cette offre n’est plus disponible : la date est passée.', 'saito-calendar-event' ); ?>">
-					<p class="description"><?php esc_html_e( 'Une case n’est ouvrable que le jour exact de son déblocage : passé ce jour, cliquer dessus affiche ce message dans une modale au lieu de l’ouvrir. Sert aussi de message d’erreur si un visiteur tente malgré tout d’ajouter le code promo d’une case déjà revue (cache local).', 'saito-calendar-event' ); ?></p>
+					<input type="text" id="saito_ce_text_expired" name="saito_ce_texts[expired]" value="<?php echo esc_attr( $texts['expired'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'This offer is no longer available: the date has passed.', 'saito-calendar-event' ); ?>">
+					<p class="description"><?php esc_html_e( 'A door can only be opened on its exact unlock day: after that day, clicking it displays this message in a modal instead of opening it. Also used as the error message if a visitor still tries to add the coupon code of a door already viewed (local cache).', 'saito-calendar-event' ); ?></p>
 				</td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_text_expires_today"><?php esc_html_e( 'Repère sur la case du jour', 'saito-calendar-event' ); ?></label></th>
+				<th><label for="saito_ce_text_expires_today"><?php esc_html_e( 'Marker on today\'s door', 'saito-calendar-event' ); ?></label></th>
 				<td>
-					<input type="text" id="saito_ce_text_expires_today" name="saito_ce_texts[expiresToday]" value="<?php echo esc_attr( $texts['expiresToday'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'Dernier jour !', 'saito-calendar-event' ); ?>">
-					<p class="description"><?php esc_html_e( 'Affiché sur la case du jour pour rappeler que son offre expire à minuit. Gardez ce texte court : la case est un petit carré.', 'saito-calendar-event' ); ?></p>
+					<input type="text" id="saito_ce_text_expires_today" name="saito_ce_texts[expiresToday]" value="<?php echo esc_attr( $texts['expiresToday'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'Last day!', 'saito-calendar-event' ); ?>">
+					<p class="description"><?php esc_html_e( 'Displayed on today\'s door as a reminder that its offer expires at midnight. Keep this text short: the door is a small square.', 'saito-calendar-event' ); ?></p>
 				</td>
 			</tr>
 			<tr>
-				<th><label for="saito_ce_text_today"><?php esc_html_e( 'Badge de la case du jour', 'saito-calendar-event' ); ?></label></th>
+				<th><label for="saito_ce_text_today"><?php esc_html_e( 'Badge on today\'s door', 'saito-calendar-event' ); ?></label></th>
 				<td>
-					<input type="text" id="saito_ce_text_today" name="saito_ce_texts[today]" value="<?php echo esc_attr( $texts['today'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'Aujourd’hui', 'saito-calendar-event' ); ?>">
-					<p class="description"><?php esc_html_e( 'Petite étiquette en haut de la case du jour. Un ou deux mots.', 'saito-calendar-event' ); ?></p>
+					<input type="text" id="saito_ce_text_today" name="saito_ce_texts[today]" value="<?php echo esc_attr( $texts['today'] ); ?>" style="width:100%;" placeholder="<?php esc_attr_e( 'Today', 'saito-calendar-event' ); ?>">
+					<p class="description"><?php esc_html_e( 'Small label at the top of today\'s door. One or two words.', 'saito-calendar-event' ); ?></p>
 				</td>
 			</tr>
 		</table>
@@ -566,20 +566,20 @@ class Saito_CE_Admin {
 			'saito_ce_duplicate_' . $post->ID
 		);
 		?>
-		<p><?php esc_html_e( 'Shortcode à coller sur une page :', 'saito-calendar-event' ); ?></p>
+		<p><?php esc_html_e( 'Shortcode to paste on a page:', 'saito-calendar-event' ); ?></p>
 		<p><code>[saito_calendar_event id="<?php echo (int) $post->ID; ?>"]</code></p>
-		<p><?php esc_html_e( 'Ou insérez le bloc « Calendrier à cases » et choisissez ce calendrier dans son réglage.', 'saito-calendar-event' ); ?></p>
+		<p><?php esc_html_e( 'Or insert the "Door calendar" block and choose this calendar in its settings.', 'saito-calendar-event' ); ?></p>
 		<hr>
 		<p>
 			<?php
 			if ( $valid_count > 0 ) {
 				printf(
 					/* translators: %d: number of saved cases */
-					esc_html( _n( '%d case enregistrée sur cette version publiée.', '%d cases enregistrées sur cette version publiée.', $valid_count, 'saito-calendar-event' ) ),
+					esc_html( _n( '%d door saved on this published version.', '%d doors saved on this published version.', $valid_count, 'saito-calendar-event' ) ),
 					(int) $valid_count
 				);
 			} else {
-				esc_html_e( 'Aucune case enregistrée pour le moment : renseignez les cases ci-contre puis cliquez sur « Publier »/« Mettre à jour », sinon rien ne s’affichera sur le site.', 'saito-calendar-event' );
+				esc_html_e( 'No doors saved yet: fill in the doors alongside, then click "Publish"/"Update", otherwise nothing will be displayed on the site.', 'saito-calendar-event' );
 			}
 			?>
 		</p>
@@ -590,8 +590,8 @@ class Saito_CE_Admin {
 				esc_html(
 					/* translators: %d: nombre total d'ouvertures de case */
 					_n(
-						'%d ouverture de case au total (tous visiteurs confondus).',
-						'%d ouvertures de case au total (tous visiteurs confondus).',
+						'%d door opening in total (all visitors combined).',
+						'%d door openings in total (all visitors combined).',
 						$open_count,
 						'saito-calendar-event'
 					)
@@ -601,22 +601,22 @@ class Saito_CE_Admin {
 			?>
 		</p>
 		<p>
-			<a href="<?php echo esc_url( $export_url ); ?>" class="button"><?php esc_html_e( 'Exporter ce calendrier (JSON)', 'saito-calendar-event' ); ?></a>
+			<a href="<?php echo esc_url( $export_url ); ?>" class="button"><?php esc_html_e( 'Export this calendar (JSON)', 'saito-calendar-event' ); ?></a>
 		</p>
 		<p>
-			<label for="saito-ce-import-file" class="screen-reader-text"><?php esc_html_e( 'Fichier à importer', 'saito-calendar-event' ); ?></label>
+			<label for="saito-ce-import-file" class="screen-reader-text"><?php esc_html_e( 'File to import', 'saito-calendar-event' ); ?></label>
 			<input type="file" id="saito-ce-import-file" accept="application/json,.json">
-			<button type="button" class="button" id="saito-ce-import-cases"><?php esc_html_e( 'Importer', 'saito-calendar-event' ); ?></button>
+			<button type="button" class="button" id="saito-ce-import-cases"><?php esc_html_e( 'Import', 'saito-calendar-event' ); ?></button>
 			<br>
-			<span class="description"><?php esc_html_e( 'Remplace toutes les cases par celles du fichier importé. Pensez à enregistrer ensuite.', 'saito-calendar-event' ); ?></span>
+			<span class="description"><?php esc_html_e( 'Replaces all the doors with those from the imported file. Remember to save afterwards.', 'saito-calendar-event' ); ?></span>
 			<br>
 			<span id="saito-ce-import-feedback"></span>
 		</p>
 		<p>
 			<a href="<?php echo esc_url( $duplicate_url ); ?>" class="button">
-				<?php esc_html_e( 'Dupliquer ce calendrier', 'saito-calendar-event' ); ?>
+				<?php esc_html_e( 'Duplicate this calendar', 'saito-calendar-event' ); ?>
 			</a>
-			<span class="description"><?php esc_html_e( '(pratique pour réutiliser un calendrier d’une année sur l’autre)', 'saito-calendar-event' ); ?></span>
+			<span class="description"><?php esc_html_e( '(handy for reusing a calendar from one year to the next)', 'saito-calendar-event' ); ?></span>
 		</p>
 		<?php
 	}
@@ -631,12 +631,12 @@ class Saito_CE_Admin {
 		check_admin_referer( 'saito_ce_duplicate_' . $post_id );
 
 		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
-			wp_die( esc_html__( 'Action non autorisée.', 'saito-calendar-event' ) );
+			wp_die( esc_html__( 'Action not allowed.', 'saito-calendar-event' ) );
 		}
 
 		$source = get_post( $post_id );
 		if ( ! $source || SAITO_CE_POST_TYPE !== $source->post_type ) {
-			wp_die( esc_html__( 'Calendrier introuvable.', 'saito-calendar-event' ) );
+			wp_die( esc_html__( 'Calendar not found.', 'saito-calendar-event' ) );
 		}
 
 		$new_id = wp_insert_post(
@@ -644,7 +644,7 @@ class Saito_CE_Admin {
 				'post_type'   => SAITO_CE_POST_TYPE,
 				'post_status' => 'draft',
 				/* translators: %s: titre du calendrier d'origine. */
-				'post_title'  => sprintf( __( '%s (copie)', 'saito-calendar-event' ), $source->post_title ),
+				'post_title'  => sprintf( __( '%s (copy)', 'saito-calendar-event' ), $source->post_title ),
 			),
 			true
 		);
@@ -675,12 +675,12 @@ class Saito_CE_Admin {
 		check_admin_referer( 'saito_ce_export_' . $post_id );
 
 		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
-			wp_die( esc_html__( 'Action non autorisée.', 'saito-calendar-event' ) );
+			wp_die( esc_html__( 'Action not allowed.', 'saito-calendar-event' ) );
 		}
 
 		$post = get_post( $post_id );
 		if ( ! $post || SAITO_CE_POST_TYPE !== $post->post_type ) {
-			wp_die( esc_html__( 'Calendrier introuvable.', 'saito-calendar-event' ) );
+			wp_die( esc_html__( 'Calendar not found.', 'saito-calendar-event' ) );
 		}
 
 		$cases = get_post_meta( $post_id, SAITO_CE_CASES_META, true );
@@ -717,10 +717,10 @@ class Saito_CE_Admin {
 		}
 		?>
 		<p class="description">
-			<?php esc_html_e( 'Une case par jour. Cliquez sur une case pour renseigner sa date de déblocage, son code promo, etc. La case n’est révélable par les visiteurs qu’à partir de sa date (vérifié côté serveur). Le code promo doit déjà exister dans WooCommerce : ce plugin se contente de l’appliquer au panier au clic.', 'saito-calendar-event' ); ?>
+			<?php esc_html_e( 'One door per day. Click a door to fill in its unlock date, coupon code, etc. Visitors can only reveal the door from its date onwards (checked on the server). The coupon code must already exist in WooCommerce: this plugin only applies it to the cart on click.', 'saito-calendar-event' ); ?>
 		</p>
 		<p class="description saito-ce-dnd-hint">
-			<?php esc_html_e( 'Astuce : glissez une case sur une autre pour échanger leur contenu (code promo, produit, textes, image). Les jours et les dates restent à leur place. Les cases dont la date est passée ne se déplacent pas.', 'saito-calendar-event' ); ?>
+			<?php esc_html_e( 'Tip: drag one door onto another to swap their contents (coupon code, product, texts, image). Days and dates stay in place. Doors whose date has passed cannot be moved.', 'saito-calendar-event' ); ?>
 		</p>
 		<div class="saito-ce-admin-grid" id="saito-ce-cases-grid">
 			<?php foreach ( $cases as $index => $case ) : ?>
@@ -729,7 +729,7 @@ class Saito_CE_Admin {
 		</div>
 		<p class="saito-ce-dnd-feedback" role="status" aria-live="polite"></p>
 		<p>
-			<button type="button" class="button" id="saito-ce-add-case"><?php esc_html_e( '+ Ajouter une case', 'saito-calendar-event' ); ?></button>
+			<button type="button" class="button" id="saito-ce-add-case"><?php esc_html_e( '+ Add a door', 'saito-calendar-event' ); ?></button>
 		</p>
 
 		<div id="saito-ce-cases-modals">
@@ -782,10 +782,10 @@ class Saito_CE_Admin {
 			<span class="saito-ce-admin-card-thumb"<?php echo $image_url ? '' : ' hidden'; ?>>
 				<img src="<?php echo esc_url( $image_url ); ?>" alt="">
 			</span>
-			<span class="saito-ce-admin-card-date"><?php echo $unlock_date ? esc_html( $unlock_date ) : esc_html__( 'Pas de date', 'saito-calendar-event' ); ?></span>
+			<span class="saito-ce-admin-card-date"><?php echo $unlock_date ? esc_html( $unlock_date ) : esc_html__( 'No date', 'saito-calendar-event' ); ?></span>
 			<span class="saito-ce-admin-card-coupon"<?php echo $coupon_code ? '' : ' hidden'; ?>><?php echo esc_html( $coupon_code ); ?></span>
-			<span class="saito-ce-admin-card-expired"<?php echo $is_expired ? '' : ' hidden'; ?>><?php esc_html_e( 'Expirée', 'saito-calendar-event' ); ?></span>
-			<span class="saito-ce-admin-card-warning"<?php echo $is_incomplete ? '' : ' hidden'; ?>><?php esc_html_e( 'Date manquante', 'saito-calendar-event' ); ?></span>
+			<span class="saito-ce-admin-card-expired"<?php echo $is_expired ? '' : ' hidden'; ?>><?php esc_html_e( 'Day passed', 'saito-calendar-event' ); ?></span>
+			<span class="saito-ce-admin-card-warning"<?php echo $is_incomplete ? '' : ' hidden'; ?>><?php esc_html_e( 'Missing date', 'saito-calendar-event' ); ?></span>
 		</button>
 		<?php
 	}
@@ -804,15 +804,15 @@ class Saito_CE_Admin {
 		?>
 		<div class="saito-ce-admin-modal" id="<?php echo esc_attr( $modal_id ); ?>" data-case-index="<?php echo esc_attr( $index ); ?>" hidden>
 			<div class="saito-ce-admin-modal-overlay"></div>
-			<div class="saito-ce-admin-modal-content" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Réglages de la case', 'saito-calendar-event' ); ?>">
-				<button type="button" class="saito-ce-admin-modal-close" aria-label="<?php esc_attr_e( 'Fermer', 'saito-calendar-event' ); ?>">&times;</button>
+			<div class="saito-ce-admin-modal-content" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Door settings', 'saito-calendar-event' ); ?>">
+				<button type="button" class="saito-ce-admin-modal-close" aria-label="<?php esc_attr_e( 'Close', 'saito-calendar-event' ); ?>">&times;</button>
 				<table class="form-table saito-ce-case-fields">
 					<tr>
-						<th><label><?php esc_html_e( 'Jour', 'saito-calendar-event' ); ?></label></th>
+						<th><label><?php esc_html_e( 'Day', 'saito-calendar-event' ); ?></label></th>
 						<td><input type="number" min="1" step="1" class="saito-ce-field-day" name="<?php echo esc_attr( $name ); ?>[day]" value="<?php echo esc_attr( $case['day'] ); ?>"></td>
 					</tr>
 					<tr>
-						<th><label><?php esc_html_e( 'Date de déblocage', 'saito-calendar-event' ); ?></label></th>
+						<th><label><?php esc_html_e( 'Unlock date', 'saito-calendar-event' ); ?></label></th>
 						<td>
 							<?php
 							// `min` empêche de choisir une date déjà passée via le
@@ -830,42 +830,42 @@ class Saito_CE_Admin {
 						</td>
 					</tr>
 					<tr>
-						<th><label><?php esc_html_e( 'Code promo', 'saito-calendar-event' ); ?></label></th>
+						<th><label><?php esc_html_e( 'Coupon code', 'saito-calendar-event' ); ?></label></th>
 						<td>
 							<input type="text" class="saito-ce-field-coupon" name="<?php echo esc_attr( $name ); ?>[coupon_code]" value="<?php echo esc_attr( $case['coupon_code'] ); ?>" placeholder="AVENT-01" autocomplete="off">
 							<p class="description saito-ce-coupon-check" hidden></p>
-							<p class="description saito-ce-coupon-locked-notice" hidden><?php esc_html_e( 'Date de déblocage déjà passée : code verrouillé pour éviter de casser un code peut-être déjà vu par des client·e·s.', 'saito-calendar-event' ); ?></p>
+							<p class="description saito-ce-coupon-locked-notice" hidden><?php esc_html_e( 'Unlock date already passed: code locked to avoid breaking a code customers may have already seen.', 'saito-calendar-event' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th><label><?php esc_html_e( 'Produit lié', 'saito-calendar-event' ); ?></label></th>
+						<th><label><?php esc_html_e( 'Linked product', 'saito-calendar-event' ); ?></label></th>
 						<td>
 							<?php if ( self::use_product_search() ) : ?>
 								<select
 									class="saito-ce-product-search saito-ce-product-id"
 									name="<?php echo esc_attr( $name ); ?>[product_id]"
-									data-placeholder="<?php esc_attr_e( 'Rechercher un produit par son nom ou sa référence…', 'saito-calendar-event' ); ?>"
+									data-placeholder="<?php esc_attr_e( 'Search for a product by name or SKU…', 'saito-calendar-event' ); ?>"
 									style="width:100%;"
 								>
 									<option value=""></option>
 									<?php if ( $case['product_id'] ) : ?>
 										<?php $selected_image = $product && $product->get_image_id() ? wp_get_attachment_image_url( $product->get_image_id(), 'thumbnail' ) : ''; ?>
 										<option value="<?php echo esc_attr( $case['product_id'] ); ?>" data-image="<?php echo esc_url( $selected_image ); ?>" selected>
-											<?php echo esc_html( $product ? wp_strip_all_tags( $product->get_formatted_name() ) : sprintf( /* translators: %d: ID produit. */ __( '#%d (introuvable)', 'saito-calendar-event' ), $case['product_id'] ) ); ?>
+											<?php echo esc_html( $product ? wp_strip_all_tags( $product->get_formatted_name() ) : sprintf( /* translators: %d: ID produit. */ __( '#%d (not found)', 'saito-calendar-event' ), $case['product_id'] ) ); ?>
 										</option>
 									<?php endif; ?>
 								</select>
 							<?php else : ?>
-								<input type="number" min="1" step="1" class="saito-ce-product-id" name="<?php echo esc_attr( $name ); ?>[product_id]" value="<?php echo esc_attr( $case['product_id'] ? $case['product_id'] : '' ); ?>" placeholder="<?php esc_attr_e( 'ID produit', 'saito-calendar-event' ); ?>">
+								<input type="number" min="1" step="1" class="saito-ce-product-id" name="<?php echo esc_attr( $name ); ?>[product_id]" value="<?php echo esc_attr( $case['product_id'] ? $case['product_id'] : '' ); ?>" placeholder="<?php esc_attr_e( 'Product ID', 'saito-calendar-event' ); ?>">
 							<?php endif; ?>
 							<p class="description saito-ce-product-hint">
-								<?php esc_html_e( 'Optionnel : affiché dans la modale à la place du code brut.', 'saito-calendar-event' ); ?>
+								<?php esc_html_e( 'Optional: displayed in the modal instead of the raw code.', 'saito-calendar-event' ); ?>
 							</p>
 						</td>
 					</tr>
 					<tr>
-						<th><label><?php esc_html_e( 'Accroche (révélée)', 'saito-calendar-event' ); ?></label></th>
-						<td><input type="text" class="saito-ce-field-title" name="<?php echo esc_attr( $name ); ?>[title]" value="<?php echo esc_attr( $case['title'] ); ?>" placeholder="<?php esc_attr_e( '-10% sur tout le site', 'saito-calendar-event' ); ?>"></td>
+						<th><label><?php esc_html_e( 'Headline (revealed)', 'saito-calendar-event' ); ?></label></th>
+						<td><input type="text" class="saito-ce-field-title" name="<?php echo esc_attr( $name ); ?>[title]" value="<?php echo esc_attr( $case['title'] ); ?>" placeholder="<?php esc_attr_e( '10% off the whole site', 'saito-calendar-event' ); ?>"></td>
 					</tr>
 					<tr>
 						<th><label><?php esc_html_e( 'Description', 'saito-calendar-event' ); ?></label></th>
@@ -876,13 +876,13 @@ class Saito_CE_Admin {
 						<td class="saito-ce-image-cell">
 							<input type="hidden" class="saito-ce-image-id" name="<?php echo esc_attr( $name ); ?>[image_id]" value="<?php echo esc_attr( $case['image_id'] ); ?>">
 							<img src="<?php echo esc_url( $image_url ); ?>" class="saito-ce-image-preview" style="max-width:60px;max-height:60px;<?php echo $image_url ? '' : 'display:none;'; ?>">
-							<button type="button" class="button saito-ce-select-image"><?php esc_html_e( 'Choisir', 'saito-calendar-event' ); ?></button>
+							<button type="button" class="button saito-ce-select-image"><?php esc_html_e( 'Choose', 'saito-calendar-event' ); ?></button>
 						</td>
 					</tr>
 				</table>
 				<p class="saito-ce-admin-modal-actions">
-					<button type="button" class="button button-primary saito-ce-admin-modal-done"><?php esc_html_e( 'Terminé', 'saito-calendar-event' ); ?></button>
-					<button type="button" class="button-link saito-ce-remove-case"><?php esc_html_e( 'Supprimer cette case', 'saito-calendar-event' ); ?></button>
+					<button type="button" class="button button-primary saito-ce-admin-modal-done"><?php esc_html_e( 'Done', 'saito-calendar-event' ); ?></button>
+					<button type="button" class="button-link saito-ce-remove-case"><?php esc_html_e( 'Delete this door', 'saito-calendar-event' ); ?></button>
 				</p>
 			</div>
 		</div>

@@ -79,7 +79,7 @@ function saito_ce_assert_no_throw( $label, callable $fn ) {
 }
 
 $default_message = saito_ce_test_invoke_get_locked_message( '', '2026-12-24' );
-saito_ce_assert( 'message vide => repli sur le message par défaut', true, false !== strpos( $default_message, 'Cette case n’est pas encore ouvrable' ) );
+saito_ce_assert( 'message vide => repli sur le message par défaut', true, false !== strpos( $default_message, 'This door cannot be opened yet' ) );
 saito_ce_assert( 'message par défaut => %s remplacé par la date', true, false !== strpos( $default_message, '2026-12-24' ) );
 
 $no_placeholder = saito_ce_test_invoke_get_locked_message( 'Reviens bientôt !', '2026-12-24' );

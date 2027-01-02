@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Saito Calendar Event
  * Plugin URI: https://github.com/Lucas-tsl/saito-calendar-event
- * Description: Calendriers à cases déblocables par date (calendrier de l'Avent, compte à rebours d'un événement…) : chaque case révèle un texte, une image, un produit et, avec WooCommerce, un code promo ajoutable au panier.
- * Version: 1.1.6
+ * Description: Calendars with doors that unlock by date (Advent calendar, event countdown…): each door reveals a text, an image, a product and, with WooCommerce, a coupon code that can be added to the cart.
+ * Version: 1.1.7
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Troteseil Lucas
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SAITO_CE_VERSION', '1.1.6' );
+define( 'SAITO_CE_VERSION', '1.1.7' );
 define( 'SAITO_CE_FILE', __FILE__ );
 define( 'SAITO_CE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SAITO_CE_URL', plugin_dir_url( __FILE__ ) );
@@ -42,12 +42,12 @@ function saito_ce_register_post_type() {
 		SAITO_CE_POST_TYPE,
 		array(
 			'labels'              => array(
-				'name'               => __( 'Calendriers', 'saito-calendar-event' ),
-				'singular_name'      => __( 'Calendrier', 'saito-calendar-event' ),
-				'add_new_item'       => __( 'Ajouter un calendrier', 'saito-calendar-event' ),
-				'edit_item'          => __( 'Modifier le calendrier', 'saito-calendar-event' ),
-				'all_items'          => __( 'Calendriers', 'saito-calendar-event' ),
-				'not_found'          => __( 'Aucun calendrier trouvé.', 'saito-calendar-event' ),
+				'name'               => __( 'Calendars', 'saito-calendar-event' ),
+				'singular_name'      => __( 'Calendar', 'saito-calendar-event' ),
+				'add_new_item'       => __( 'Add a calendar', 'saito-calendar-event' ),
+				'edit_item'          => __( 'Edit calendar', 'saito-calendar-event' ),
+				'all_items'          => __( 'Calendars', 'saito-calendar-event' ),
+				'not_found'          => __( 'No calendars found.', 'saito-calendar-event' ),
 			),
 			'menu_icon'            => 'dashicons-calendar-alt',
 			'public'               => false,
@@ -86,7 +86,7 @@ function saito_ce_admin_notice_missing_woocommerce() {
 		return;
 	}
 	echo '<div class="notice notice-info"><p>' .
-		esc_html__( 'WooCommerce n’est pas actif : les cases révèlent leur texte et leur image, mais les codes promo et les produits liés ne sont pas disponibles.', 'saito-calendar-event' ) .
+		esc_html__( 'WooCommerce is not active: doors reveal their text and image, but coupon codes and linked products are not available.', 'saito-calendar-event' ) .
 		'</p></div>';
 }
 add_action( 'admin_notices', 'saito_ce_admin_notice_missing_woocommerce' );

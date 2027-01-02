@@ -9,15 +9,15 @@
 	var ServerSideRender = serverSideRender;
 
 	var calendars = ( window.saitoCeBlockData && window.saitoCeBlockData.calendars ) || [];
-	var options = [ { label: __( '— Choisir un calendrier —', 'saito-calendar-event' ), value: 0 } ].concat(
+	var options = [ { label: __( '— Choose a calendar —', 'saito-calendar-event' ), value: 0 } ].concat(
 		calendars.map( function ( calendar ) {
 			return { label: calendar.label, value: calendar.value };
 		} )
 	);
 
 	blocks.registerBlockType( 'saito-calendar-event/calendar', {
-		title: __( 'Calendrier à cases', 'saito-calendar-event' ),
-		description: __( 'Affiche un calendrier de cases déblocables (calendrier de l’Avent, etc.) configuré dans Calendriers.', 'saito-calendar-event' ),
+		title: __( 'Door calendar', 'saito-calendar-event' ),
+		description: __( 'Displays a calendar with doors to unlock (advent calendar, etc.) configured in Calendars.', 'saito-calendar-event' ),
 		icon: 'calendar-alt',
 		category: 'widgets',
 		attributes: {
@@ -35,9 +35,9 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Calendrier', 'saito-calendar-event' ) },
+						{ title: __( 'Calendar', 'saito-calendar-event' ) },
 						el( SelectControl, {
-							label: __( 'Calendrier à afficher', 'saito-calendar-event' ),
+							label: __( 'Calendar to display', 'saito-calendar-event' ),
 							value: calendarId,
 							options: options,
 							onChange: function ( value ) {
@@ -51,7 +51,7 @@
 					: el(
 							'div',
 							{ className: 'saito-ce-block-placeholder', style: { padding: '2em', border: '1px dashed #ccc', textAlign: 'center' } },
-							__( 'Choisis un calendrier dans les réglages du bloc.', 'saito-calendar-event' )
+							__( 'Choose a calendar in the block settings.', 'saito-calendar-event' )
 					  )
 			);
 		},
